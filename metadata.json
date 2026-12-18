@@ -1,0 +1,6 @@
+{
+  "name": "AI Biên Tập Viên Giới Thiệu Sách Tiểu Học",
+  "description": "Hệ thống AI chuyên nghiệp hỗ trợ thư viện trường tiểu học biên tập bài giới thiệu sách, phân tích Book Visual DNA, kịch bản video và tạo poster quảng bá sách chuẩn Master Engine.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
