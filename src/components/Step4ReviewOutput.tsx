@@ -221,7 +221,7 @@ export const Step4ReviewOutput: React.FC<Step4Props> = ({
 
   // Copy article text
   const handleCopy = () => {
-    const fullText = \`${currentTitle}\n\n\${getDisplayContent()}\`;
+    const fullText = `${currentTitle}\n\n${getDisplayContent()}`;
     navigator.clipboard.writeText(fullText);
     setCopied(true);
     setTimeout(() => setCopied(false), 2000);
@@ -262,7 +262,7 @@ export const Step4ReviewOutput: React.FC<Step4Props> = ({
       const rawTitle = currentTitle || metadata.title || 'Gioi_Thieu_Sach';
       const cleanTitle = rawTitle.replace(/[^a-zA-Z0-9_\u00C0-\u1EF9]/g, '_').replace(/_+/g, '_').trim();
       await exportElementToPDF(articleCardRef.current, {
-        fileName: \`Ban_Tin_Gioi_Thieu_\${cleanTitle}_\${librarySettings.schoolName.replace(/\s+/g, '_')}.pdf\`,
+        fileName: `Ban_Tin_Gioi_Thieu_${cleanTitle}_${librarySettings.schoolName.replace(/\s+/g, '_')}.pdf`,
         backgroundColor: '#FAF8F5',
         marginMm: 8,
         orientation: 'portrait',
@@ -324,11 +324,11 @@ export const Step4ReviewOutput: React.FC<Step4Props> = ({
               Đã Biên Tập & Đạt Chuẩn ({reviewResult.score}/100)
             </span>
             <span
-              className={\`text-xs px-2.5 py-0.5 rounded-full font-medium flex items-center gap-1 border \${
+              className={`text-xs px-2.5 py-0.5 rounded-full font-medium flex items-center gap-1 border ${
                 spellReport?.isClean
                   ? 'bg-emerald-950 text-emerald-300 border-emerald-800'
                   : 'bg-amber-950 text-amber-300 border-amber-800 animate-pulse'
-              }\`}
+              }`}
             >
               <ShieldCheck className="w-3.5 h-3.5" />
               {spellReport?.isClean ? 'Chính Tả 100% Đạt Chuẩn ✓' : 'Cần Soát Lỗi Chính Tả ⚠️'}
@@ -352,11 +352,11 @@ export const Step4ReviewOutput: React.FC<Step4Props> = ({
           {/* Spell Check Gatekeeper Button */}
           <button
             onClick={() => setIsSpellModalOpen(true)}
-            className={\`px-3.5 py-2.5 rounded-xl text-xs font-bold flex items-center gap-1.5 transition border cursor-pointer \${
+            className={`px-3.5 py-2.5 rounded-xl text-xs font-bold flex items-center gap-1.5 transition border cursor-pointer ${
               spellReport?.isClean
                 ? 'bg-stone-800 hover:bg-stone-700 text-emerald-300 border-emerald-800/60'
                 : 'bg-amber-600 hover:bg-amber-500 text-white border-amber-400 shadow-lg shadow-amber-950/40 animate-pulse'
-            }\`}
+            }`}
             title="Mở bảng kiểm duyệt lỗi chính tả và chuẩn hóa trước khi xuất bản"
           >
             <ShieldCheck className="w-4 h-4 text-emerald-400" />
@@ -421,11 +421,11 @@ export const Step4ReviewOutput: React.FC<Step4Props> = ({
           {/* DNA Hide Title Mode Toggle */}
           <button
             onClick={() => setHideTitleMode(!hideTitleMode)}
-            className={\`px-3 py-2.5 rounded-xl text-xs font-medium flex items-center gap-1.5 transition border cursor-pointer \${
+            className={`px-3 py-2.5 rounded-xl text-xs font-medium flex items-center gap-1.5 transition border cursor-pointer ${
               hideTitleMode
                 ? 'bg-amber-600 text-white border-amber-500 shadow-md'
                 : 'bg-stone-800 hover:bg-stone-700 text-stone-300 border-stone-700'
-            }\`}
+            }`}
             title="Thử nghiệm ẩn tên sách để đố học sinh đoán"
           >
             {hideTitleMode ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
@@ -445,19 +445,19 @@ export const Step4ReviewOutput: React.FC<Step4Props> = ({
 
       {/* Spell Check Gatekeeper Alert & Quality Banner */}
       <div
-        className={\`rounded-2xl border p-4.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3.5 shadow-xl print:hidden \${
+        className={`rounded-2xl border p-4.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3.5 shadow-xl print:hidden ${
           spellReport?.isClean
             ? 'bg-gradient-to-r from-emerald-950/50 via-stone-900 to-emerald-950/50 border-emerald-600/40 text-emerald-200'
             : 'bg-gradient-to-r from-amber-950/70 via-stone-900 to-amber-950/70 border-amber-500/50 text-amber-200'
-        }\`}
+        }`}
       >
         <div className="flex items-center gap-3.5">
           <div
-            className={\`w-10 h-10 rounded-xl flex items-center justify-center flex-shrink-0 shadow-inner \${
+            className={`w-10 h-10 rounded-xl flex items-center justify-center flex-shrink-0 shadow-inner ${
               spellReport?.isClean
                 ? 'bg-emerald-500/20 text-emerald-400 border border-emerald-500/40'
                 : 'bg-amber-500/20 text-amber-400 border border-amber-500/40'
-            }\`}
+            }`}
           >
             {spellReport?.isClean ? (
               <ShieldCheck className="w-5 h-5 text-emerald-400" />
@@ -490,11 +490,11 @@ export const Step4ReviewOutput: React.FC<Step4Props> = ({
         <div className="flex items-center gap-2 flex-shrink-0 self-end sm:self-center">
           <button
             onClick={() => setIsSpellModalOpen(true)}
-            className={\`px-4 py-2 rounded-xl text-xs font-bold flex items-center gap-2 transition cursor-pointer shadow-md \${
+            className={`px-4 py-2 rounded-xl text-xs font-bold flex items-center gap-2 transition cursor-pointer shadow-md ${
               spellReport?.isClean
                 ? 'bg-stone-800 hover:bg-stone-700 text-stone-200 border border-stone-700'
                 : 'bg-gradient-to-r from-amber-600 to-amber-500 hover:from-amber-500 text-white border border-amber-400 shadow-amber-950'
-            }\`}
+            }`}
           >
             <Sparkles className="w-3.5 h-3.5 text-amber-300" />
             <span>{spellReport?.isClean ? 'Mở Bảng Soát Lỗi' : 'Kiểm Duyệt & Sửa Ngay'}</span>
@@ -512,11 +512,11 @@ export const Step4ReviewOutput: React.FC<Step4Props> = ({
       <div className="flex border-b border-stone-800 gap-2 print:hidden">
         <button
           onClick={() => setActiveTab('article')}
-          className={\`flex items-center gap-2 px-5 py-3 font-semibold text-sm border-b-2 transition \${
+          className={`flex items-center gap-2 px-5 py-3 font-semibold text-sm border-b-2 transition ${
             activeTab === 'article'
               ? 'border-amber-500 text-amber-300 bg-stone-900/60'
               : 'border-transparent text-stone-400 hover:text-stone-200'
-          }\`}
+          }`}
         >
           <FileText className="w-4 h-4" />
           <span>Bài Văn Xuôi Hoàn Chỉnh</span>
@@ -524,11 +524,11 @@ export const Step4ReviewOutput: React.FC<Step4Props> = ({
 
         <button
           onClick={() => setActiveTab('editors')}
-          className={\`flex items-center gap-2 px-5 py-3 font-semibold text-sm border-b-2 transition \${
+          className={`flex items-center gap-2 px-5 py-3 font-semibold text-sm border-b-2 transition ${
             activeTab === 'editors'
               ? 'border-amber-500 text-amber-300 bg-stone-900/60'
               : 'border-transparent text-stone-400 hover:text-stone-200'
-          }\`}
+          }`}
         >
           <Award className="w-4 h-4" />
           <span>Hội Đồng 5 Biên Tập Viên Ảo ({reviewResult.score}/100)</span>
@@ -536,11 +536,11 @@ export const Step4ReviewOutput: React.FC<Step4Props> = ({
 
         <button
           onClick={() => setActiveTab('dna')}
-          className={\`flex items-center gap-2 px-5 py-3 font-semibold text-sm border-b-2 transition \${
+          className={`flex items-center gap-2 px-5 py-3 font-semibold text-sm border-b-2 transition ${
             activeTab === 'dna'
               ? 'border-amber-500 text-amber-300 bg-stone-900/60'
               : 'border-transparent text-stone-400 hover:text-stone-200'
-          }\`}
+          }`}
         >
           <Dna className="w-4 h-4" />
           <span>Bản Kiểm Tra DNA</span>
@@ -548,11 +548,11 @@ export const Step4ReviewOutput: React.FC<Step4Props> = ({
 
         <button
           onClick={() => setActiveTab('video')}
-          className={\`flex items-center gap-2 px-5 py-3 font-semibold text-sm border-b-2 transition \${
+          className={`flex items-center gap-2 px-5 py-3 font-semibold text-sm border-b-2 transition ${
             activeTab === 'video'
               ? 'border-amber-500 text-amber-300 bg-stone-900/60'
               : 'border-transparent text-stone-400 hover:text-stone-200'
-          }\`}
+          }`}
         >
           <Clapperboard className="w-4 h-4 text-amber-400" />
           <span>Kịch Bản Video & Prompt AI</span>
@@ -560,11 +560,11 @@ export const Step4ReviewOutput: React.FC<Step4Props> = ({
 
         <button
           onClick={() => setActiveTab('poster')}
-          className={\`flex items-center gap-2 px-5 py-3 font-semibold text-sm border-b-2 transition \${
+          className={`flex items-center gap-2 px-5 py-3 font-semibold text-sm border-b-2 transition ${
             activeTab === 'poster'
               ? 'border-amber-500 text-amber-300 bg-stone-900/60 shadow-inner'
               : 'border-transparent text-stone-400 hover:text-stone-200'
-          }\`}
+          }`}
         >
           <ImageIcon className="w-4 h-4 text-amber-400" />
           <span>🎨 Poster Quảng Bá Sách</span>
@@ -674,11 +674,11 @@ export const Step4ReviewOutput: React.FC<Step4Props> = ({
                       key={item.styleId}
                       onClick={() => handleQuickSwitch(undefined, item.styleId as IntroStyleCategory)}
                       disabled={isRefining || isActive}
-                      className={\`px-3 py-1.5 rounded-lg text-xs font-medium transition cursor-pointer flex items-center gap-1.5 border \${
+                      className={`px-3 py-1.5 rounded-lg text-xs font-medium transition cursor-pointer flex items-center gap-1.5 border ${
                         isActive
                           ? 'bg-amber-600 text-white border-amber-500 shadow-md font-bold'
                           : 'bg-stone-950/70 hover:bg-stone-800 text-stone-300 border-stone-800 hover:text-stone-100 disabled:opacity-40'
-                      }\`}
+                      }`}
                       title={item.desc}
                     >
                       <span>{item.label}</span>
@@ -701,11 +701,11 @@ export const Step4ReviewOutput: React.FC<Step4Props> = ({
                       key={item.formatId}
                       onClick={() => handleQuickSwitch(item.formatId as IntroPresentationFormat, undefined)}
                       disabled={isRefining || isActive}
-                      className={\`px-3 py-1.5 rounded-lg text-xs font-medium transition cursor-pointer flex items-center gap-1.5 border \${
+                      className={`px-3 py-1.5 rounded-lg text-xs font-medium transition cursor-pointer flex items-center gap-1.5 border ${
                         isActive
                           ? 'bg-sky-700 text-white border-sky-500 shadow-md font-bold'
                           : 'bg-stone-950/70 hover:bg-stone-800 text-stone-300 border-stone-800 hover:text-stone-100 disabled:opacity-40'
-                      }\`}
+                      }`}
                     >
                       <span>{item.label}</span>
                       {isActive && <CheckCircle2 className="w-3.5 h-3.5 text-sky-200" />}
@@ -1047,11 +1047,11 @@ export const Step4ReviewOutput: React.FC<Step4Props> = ({
                       <div
                         key={fmt.id}
                         onClick={() => setModalFormat(fmt.id)}
-                        className={\`p-3 rounded-xl border cursor-pointer transition flex flex-col justify-between \${
+                        className={`p-3 rounded-xl border cursor-pointer transition flex flex-col justify-between ${
                           isSelected
                             ? 'border-amber-500 bg-amber-950/40 ring-2 ring-amber-500/30 shadow-md'
                             : 'border-stone-800 bg-stone-950/60 hover:bg-stone-800/60'
-                        }\`}
+                        }`}
                       >
                         <div className="space-y-1">
                           <div className="flex items-center justify-between">
@@ -1084,11 +1084,11 @@ export const Step4ReviewOutput: React.FC<Step4Props> = ({
                       <div
                         key={st.id}
                         onClick={() => setModalStyle(st.id)}
-                        className={\`p-3 rounded-xl border cursor-pointer transition flex flex-col justify-between \${
+                        className={`p-3 rounded-xl border cursor-pointer transition flex flex-col justify-between ${
                           isSelected
                             ? 'border-amber-500 bg-amber-950/40 ring-2 ring-amber-500/30 shadow-md'
                             : 'border-stone-800 bg-stone-950/60 hover:bg-stone-800/60'
-                        }\`}
+                        }`}
                       >
                         <div className="space-y-1">
                           <div className="flex items-center justify-between">
