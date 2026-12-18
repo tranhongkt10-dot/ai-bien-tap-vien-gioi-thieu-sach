@@ -129,7 +129,7 @@ export function syncArticleContentWithSettings(
   for (const sName of allSchoolsToReplace) {
     if (sName && sName.trim().toLowerCase() !== targetSchool.toLowerCase()) {
       const trimmed = sName.trim();
-      const escaped = trimmed.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+      const escaped = trimmed.replace(/[.*+?^${}()|[\]\\]/g, '\$&');
       // replace "Thư viện Trường ..."
       updated = updated.replace(new RegExp(`Thư\\s+viện\\s+${escaped}`, 'gi'), `Thư viện ${targetSchool}`);
       updated = updated.replace(new RegExp(escaped, 'gi'), targetSchool);
@@ -154,7 +154,7 @@ export function syncArticleContentWithSettings(
   for (const libName of allLibrariansToReplace) {
     if (libName && libName.trim().toLowerCase() !== targetLibrarianName.toLowerCase()) {
       const trimmed = libName.trim();
-      const escaped = trimmed.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+      const escaped = trimmed.replace(/[.*+?^${}()|[\]\\]/g, '\$&');
       
       // Upper case NVTV
       updated = updated.replace(new RegExp(`NVTV\\s*:\\s*${escaped}`, 'gi'), `${targetLibrarianTitle}: ${targetLibrarianName}`);
