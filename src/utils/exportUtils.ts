@@ -27,7 +27,6 @@ export function cleanVietnameseTypography(input: string): string {
   return input
     .replace(/\r\n?/g, '\n')
     .replace(/[ \t]+([,.!?;:])/g, '$1')
-    .replace(/([,.!?;:])([^\s\n])/g, '$1 $2')
     .replace(/[ \t]{2,}/g, ' ')
     .replace(/\n[ \t]+/g, '\n')
     .replace(/[ \t]+\n/g, '\n')
