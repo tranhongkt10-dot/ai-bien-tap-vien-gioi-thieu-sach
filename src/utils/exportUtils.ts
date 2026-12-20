@@ -5,6 +5,7 @@ import {
   TextRun,
   HeadingLevel,
   AlignmentType,
+  BorderStyle,
 } from 'docx';
 import { saveAs } from 'file-saver';
 import {
@@ -177,7 +178,7 @@ export async function exportToWordDocx(
   if (details.length) {
     children.push(...addParagraphs(details.join(' | '), { size: 20, alignment: AlignmentType.CENTER, color: '666666' }));
   }
-  children.push(new Paragraph({ spacing: { after: 180 }, border: { bottom: { color: 'C2410C', space: 1, size: 8 } } }));
+  children.push(new Paragraph({ spacing: { after: 180 }, border: { bottom: { color: 'C2410C', space: 1, size: 8, style: BorderStyle.SINGLE } } }));
 
   const contentLines = cleanVietnameseTypography(syncedContent).split('\n');
   for (const line of contentLines) {
@@ -198,7 +199,8 @@ export async function exportToWordDocx(
     children.push(heading('ĐIỂM NỔI BẬT CỦA CUỐN SÁCH'));
     for (const item of metadata.highlights) {
       children.push(new Paragraph({
-        bullet: { indent: 360 },
+        bullet: { level: 0 },
+        indent: { left: 360, hanging: 180 },
         spacing: { after: 80 },
         children: [new TextRun({ text: cleanVietnameseTypography(item), font: 'Times New Roman', size: 22 })],
       }));
