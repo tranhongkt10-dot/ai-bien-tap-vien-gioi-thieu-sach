@@ -71,7 +71,7 @@ export const SpellCheckPublishModal: React.FC<SpellCheckPublishModalProps> = ({
   const runSpellCheck = async (titleToCheck: string, contentToCheck: string) => {
     setIsScanning(true);
     try {
-      const response = await fetch('/api/check-spelling', {
+      const response = await fetch('${import.meta.env.VITE_API_BASE_URL || ''}/api/check-spelling', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
