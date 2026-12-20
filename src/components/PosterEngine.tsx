@@ -30,6 +30,7 @@ import {
   PosterHeroScene,
   PosterDepthLayers,
   GenerationConfig,
+  DEFAULT_LIBRARY_SETTINGS,
 } from '../types';
 import {
   extractAndBuildPosterData,
@@ -153,9 +154,9 @@ export const PosterEngine: React.FC<PosterEngineProps> = ({
       ],
       callToAction: 'Hãy đến thư viện trường để mượn và đọc cuốn sách tuyệt vời này ngay hôm nay!',
       libraryInfo: {
-        schoolName: getSavedLibrarySettings().schoolName || 'Trường Tiểu học Tô Hiệu',
-        librarianName: `${getSavedLibrarySettings().librarianTitle || 'NVTV'}: ${getSavedLibrarySettings().librarianName || 'Nguyễn Thị Ánh Hồng'}`,
-        libraryName: 'Thư Viện Ước Mơ',
+        schoolName: getSavedLibrarySettings().schoolName || DEFAULT_LIBRARY_SETTINGS.schoolName,
+        librarianName: `${getSavedLibrarySettings().librarianTitle || DEFAULT_LIBRARY_SETTINGS.librarianTitle}: ${getSavedLibrarySettings().librarianName || DEFAULT_LIBRARY_SETTINGS.librarianName}`,
+        libraryName: `Thư viện ${getSavedLibrarySettings().schoolName || DEFAULT_LIBRARY_SETTINGS.schoolName}`,
       },
       visualDna: newDNA,
       heroScene: newScene,
@@ -300,9 +301,9 @@ export const PosterEngine: React.FC<PosterEngineProps> = ({
       depthLayers,
       hiddenDetails: ['Chi tiết trang sách mở', 'Ánh bình minh chiếu rọi'],
       libraryInfo: {
-        schoolName: getSavedLibrarySettings().schoolName || 'Trường Tiểu học Tô Hiệu',
-        librarianName: `${getSavedLibrarySettings().librarianTitle || 'NVTV'}: ${getSavedLibrarySettings().librarianName || 'Nguyễn Thị Ánh Hồng'}`,
-        libraryName: 'Thư Viện Ước Mơ',
+        schoolName: getSavedLibrarySettings().schoolName || DEFAULT_LIBRARY_SETTINGS.schoolName,
+        librarianName: `${getSavedLibrarySettings().librarianTitle || DEFAULT_LIBRARY_SETTINGS.librarianTitle}: ${getSavedLibrarySettings().librarianName || DEFAULT_LIBRARY_SETTINGS.librarianName}`,
+        libraryName: `Thư viện ${getSavedLibrarySettings().schoolName || DEFAULT_LIBRARY_SETTINGS.schoolName}`,
       },
       qualityScore: {
         firstImpressionScore: 20,
