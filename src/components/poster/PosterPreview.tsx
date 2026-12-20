@@ -104,7 +104,7 @@ export const PosterPreview: React.FC<PosterPreviewProps> = ({
             disabled={isGeneratingImage || isExporting}
             className="inline-flex items-center gap-2 rounded-xl border border-white/20 bg-white/10 px-3.5 py-2.5 text-xs font-bold text-white transition hover:bg-white/20 disabled:cursor-not-allowed disabled:opacity-50"
           >
-            <RefreshCw className={\`h-4 w-4 \${isGeneratingImage ? 'animate-spin' : ''}\`} />
+            <RefreshCw className={`h-4 w-4 ${isGeneratingImage ? 'animate-spin' : ''}`} />
             {isGeneratingImage ? 'Đang tạo hình...' : 'Tạo lại hình minh họa'}
           </button>
           <button
@@ -164,7 +164,7 @@ export const PosterPreview: React.FC<PosterPreviewProps> = ({
             </h1>
             <div className="mt-3 flex items-center gap-3 font-sans text-[clamp(9px,1.7vw,15px)] font-semibold uppercase tracking-[0.17em] text-amber-200">
               <span className="h-px w-8 bg-amber-300" />
-              {posterResult.authorSubtitle ? \`Tác giả: \${posterResult.authorSubtitle}\` : 'Tác phẩm văn học'}
+              {posterResult.authorSubtitle ? `Tác giả: ${posterResult.authorSubtitle}` : 'Tác phẩm văn học'}
             </div>
           </header>
 
