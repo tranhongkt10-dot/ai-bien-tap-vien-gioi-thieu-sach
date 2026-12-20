@@ -235,7 +235,7 @@ export async function checkGeminiImageAvailability(model = DEFAULT_GEMINI_IMAGE_
     statusMessage:
       cached?.quotaStatus === 'ZERO'
         ? 'Free-tier quota for this image model is currently 0.'
-        : \`Mô hình: \${model} • Sẵn sàng tạo poster hoặc Master Prompt.\`,
+        : `Mô hình: ${model} • Sẵn sàng tạo poster hoặc Master Prompt.`,
     statusCode: 200,
   };
 }
@@ -272,7 +272,7 @@ export async function generateGeminiImage(req: ImageGenerationRequest): Promise<
   // Check if known quota is 0 -> DO NOT CALL API, DO NOT RETRY
   const cachedQuota = modelQuotaCache[chosenModel];
   if (cachedQuota && cachedQuota.quotaStatus === 'ZERO' && Date.now() - cachedQuota.lastChecked < 1000 * 60 * 10) {
-    console.log(\`[AI Book Poster Engine] Quota is known to be 0 for \${chosenModel}. Fast-failing to PROMPT-ONLY MODE without retrying.\`);
+    console.log(`[AI Book Poster Engine] Quota is known to be 0 for ${chosenModel}. Fast-failing to PROMPT-ONLY MODE without retrying.`);
     return {
       success: false,
       provider,
@@ -301,7 +301,7 @@ export async function generateGeminiImage(req: ImageGenerationRequest): Promise<
   while (attempts < maxAttempts) {
     attempts++;
     try {
-      console.log(\`[AI Book Poster Engine] Requesting image generation (Attempt \${attempts}) with model: \${chosenModel}\`);
+      console.log(`[AI Book Poster Engine] Requesting image generation (Attempt ${attempts}) with model: ${chosenModel}`);
 
       const response = await ai.models.generateContent({
         model: chosenModel,
@@ -331,7 +331,7 @@ export async function generateGeminiImage(req: ImageGenerationRequest): Promise<
       }
 
       if (base64Data) {
-        const imageUrl = \`data:\${mimeType};base64,\${base64Data}\`;
+        const imageUrl = `data:${mimeType};base64,${base64Data}`;
         const imageSizeKb = Math.round((base64Data.length * 0.75) / 1024);
         const durationMs = Date.now() - startTime;
 
@@ -342,7 +342,7 @@ export async function generateGeminiImage(req: ImageGenerationRequest): Promise<
           lastChecked: Date.now(),
         };
 
-        console.log(\`[AI Book Poster Engine] Image successfully generated (\${imageSizeKb} KB) in \${durationMs}ms\`);
+        console.log(`[AI Book Poster Engine] Image successfully generated (${imageSizeKb} KB) in ${durationMs}ms`);
 
         return {
           success: true,
@@ -359,11 +359,11 @@ export async function generateGeminiImage(req: ImageGenerationRequest): Promise<
           apiMethod,
         };
       } else {
-        throw new Error(\`Mô hình \${chosenModel} không trả về dữ liệu ảnh inlineData\`);
+        throw new Error(`Mô hình ${chosenModel} không trả về dữ liệu ảnh inlineData`);
       }
     } catch (err: any) {
       const classified = classifyGeminiImageError(err);
-      console.warn(\`[AI Book Poster Engine] Error on attempt \${attempts} with model \${chosenModel}:\`, classified.errorCode, classified.rawMessage);
+      console.warn(`[AI Book Poster Engine] Error on attempt ${attempts} with model ${chosenModel}:`, classified.errorCode, classified.rawMessage);
 
       // RULE 1: If quota limit = 0 -> DO NOT RETRY. STOP IMMEDIATELY.
       if (classified.isZeroQuota) {
@@ -441,7 +441,7 @@ export async function generateGeminiImage(req: ImageGenerationRequest): Promise<
  * Executes structured live diagnostic test
  */
 export async function testGeminiImageDiagnostic(model = DEFAULT_GEMINI_IMAGE_MODEL): Promise<ImageGenerationResponse> {
-  const testPrompt = \`A vertical storybook poster artwork with soft glowing light, high quality children book illustration.\`;
+  const testPrompt = `A vertical storybook poster artwork with soft glowing light, high quality children book illustration.`;
   return generateGeminiImage({
     prompt: testPrompt,
     aspectRatio: '1:1',
