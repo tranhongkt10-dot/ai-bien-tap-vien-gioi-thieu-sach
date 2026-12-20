@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: ai-bien-tap-vien-gioi-thieu-sach-api
+    runtime: node
+    plan: free
+    buildCommand: npm install --no-audit --no-fund && npm run build
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: CORS_ORIGIN
+        value: https://tranhongkt10-dot.github.io
+      - key: GEMINI_API_KEY
+        sync: false
