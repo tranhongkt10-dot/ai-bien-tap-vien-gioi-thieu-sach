@@ -133,13 +133,13 @@ export function applyHeuristicTypographyClean(text: string): {
     if (matches) {
       for (const m of matches) {
         issues.push({
-          id: \`heuristic-\${issueCounter++}\`,
+          id: `heuristic-${issueCounter++}`,
           originalText: m,
           suggestedText: item.replacement,
           type: item.type,
           typeName: item.typeName,
           explanation: item.explanation,
-          context: \`...\${m}...\`,
+          context: `...${m}...`,
         });
       }
       cleaned = cleaned.replace(item.pattern, item.replacement);
@@ -151,7 +151,7 @@ export function applyHeuristicTypographyClean(text: string): {
   if (spaceBeforePunctuation.test(cleaned)) {
     cleaned = cleaned.replace(spaceBeforePunctuation, '$1');
     issues.push({
-      id: \`heuristic-\${issueCounter++}\`,
+      id: `heuristic-${issueCounter++}`,
       originalText: 'Khoảng trắng trước dấu câu',
       suggestedText: 'Dấu câu liền kề chữ trước',
       type: 'spacing',
@@ -166,7 +166,7 @@ export function applyHeuristicTypographyClean(text: string): {
   if (missingSpaceAfter.test(cleaned)) {
     cleaned = cleaned.replace(missingSpaceAfter, '$1 $2');
     issues.push({
-      id: \`heuristic-\${issueCounter++}\`,
+      id: `heuristic-${issueCounter++}`,
       originalText: 'Dính chữ sau dấu câu',
       suggestedText: 'Cách 1 khoảng trắng sau dấu câu',
       type: 'spacing',
@@ -220,7 +220,7 @@ export async function verifyAndCorrectSpelling(
   ];
 
   try {
-    const systemPrompt = \`Bạn là Trưởng Ban Thẩm Định Ngôn Ngữ & Hiệu Đính Chính Tả Tiếng Việt Xuất Sắc Nhất cho Thư viện Trường Tiểu học.
+    const systemPrompt = `Bạn là Trưởng Ban Thẩm Định Ngôn Ngữ & Hiệu Đính Chính Tả Tiếng Việt Xuất Sắc Nhất cho Thư viện Trường Tiểu học.
 Nhiệm vụ của bạn là rà soát TỪNG TỪ, TỪNG DẤU CÂU trong Tiêu đề và Bài viết Giới thiệu Sách để BẢO ĐẢM ĐẠT 100% CHUẨN CHÍNH TẢ TIẾNG VIỆT HIỆN HÀNH CỦA BỘ GIÁO DỤC VÀ ĐÀO TẠO.
 
 CÁC LỖI CẦN BẮT TRIỆT ĐỂ:
@@ -231,7 +231,7 @@ CÁC LỖI CẦN BẮT TRIỆT ĐỂ:
    - Lỗi gõ bàn phím Telex/VNI: ký tự sót lại do gõ bàn phím (vd: thuw, truyeenh, cuoocj, dd, w, s, f, r, x, j).
 2. LỖI DẤU CÂU & KHOẢNG TRẮNG:
    - Dấu câu (, . : ; ? !) phải dính liền chữ trước và cách 1 khoảng trắng trước chữ sau.
-   - Viết hoa đúng quy chuẩn: Chữ đầu câu, tên riêng tác giả (\${author || 'tác giả'}), tên sách (\${bookTitle || 'tên sách'}), tên trường (\${schoolName || 'trường học'}), tên thủ thư (\${librarianName || 'thủ thư'}).
+   - Viết hoa đúng quy chuẩn: Chữ đầu câu, tên riêng tác giả (${author || 'tác giả'}), tên sách (${bookTitle || 'tên sách'}), tên trường (${schoolName || 'trường học'}), tên thủ thư (${librarianName || 'thủ thư'}).
    - Không lặp dấu chấm, dấu phẩy thừa thãi.
 3. LỖI DÙNG TỪ & VĂN PHONG SƯ PHẠM TIỂU HỌC:
    - Sửa các từ ngữ tối nghĩa, từ dịch thô vụng về thành tiếng Việt trong sáng, dễ hiểu, giàu cảm xúc với học sinh tiểu học.
@@ -244,26 +244,26 @@ HÃY TRẢ VỀ:
 - issues: mảng chi tiết từng lỗi tìm thấy
 - correctedTitle: Tiêu đề đã được sửa chuẩn 100%
 - correctedContent: Toàn bộ nội dung bài viết đã được sửa hoàn chỉnh, tuyệt đối sạch 100% lỗi chính tả
-- summary: Tóm tắt nhận xét của chuyên gia (1-2 câu ngắn gọn)\`;
+- summary: Tóm tắt nhận xét của chuyên gia (1-2 câu ngắn gọn)`;
 
-    const userPrompt = \`
+    const userPrompt = `
 THÔNG TIN KIỂM DUYỆT CHÍNH TẢ:
-- Tên cuốn sách: "\${bookTitle}"
-- Tác giả: "\${author}"
-- Tên trường học: "\${schoolName}"
-- Thủ thư: "\${librarianName}"
+- Tên cuốn sách: "${bookTitle}"
+- Tác giả: "${author}"
+- Tên trường học: "${schoolName}"
+- Thủ thư: "${librarianName}"
 
 TIÊU ĐỀ CẦN KIỂM TRA:
 """
-\${titleHeuristic.cleanedText}
+${titleHeuristic.cleanedText}
 """
 
 NỘI DUNG BÀI VIẾT CẦN KIỂM TRA:
 """
-\${contentHeuristic.cleanedText}
+${contentHeuristic.cleanedText}
 """
 
-Hãy rà soát kỹ lưỡng và trả về kết quả kiểm định chính tả theo định dạng JSON.\`;
+Hãy rà soát kỹ lưỡng và trả về kết quả kiểm định chính tả theo định dạng JSON.`;
 
     const response = await generateContentWithRetry(ai, {
       model: DEFAULT_TEXT_MODEL,
@@ -318,7 +318,7 @@ Hãy rà soát kỹ lưỡng và trả về kết quả kiểm định chính t�
         issues: initialIssues,
         correctedTitle: titleHeuristic.cleanedText,
         correctedContent: contentHeuristic.cleanedText,
-        summary: initialIssues.length === 0 ? 'Bài viết đạt chuẩn chính tả 100%.' : \`Đã phát hiện và xử lý \${initialIssues.length} điểm cần chuẩn hóa.\`,
+        summary: initialIssues.length === 0 ? 'Bài viết đạt chuẩn chính tả 100%.' : `Đã phát hiện và xử lý ${initialIssues.length} điểm cần chuẩn hóa.`,
       };
     }
 
@@ -333,7 +333,7 @@ Hãy rà soát kỹ lưỡng và trả về kết quả kiểm định chính t�
     // Ensure IDs on all issues
     const normalizedIssues = mergedIssues.map((issue, idx) => ({
       ...issue,
-      id: issue.id || \`issue-\${idx + 1}\`,
+      id: issue.id || `issue-${idx + 1}`,
       type: issue.type || 'spelling',
       typeName: issue.typeName || 'Chính tả tiếng Việt',
       explanation: issue.explanation || 'Quy chuẩn chính tả tiếng Việt hiện hành',
@@ -354,7 +354,7 @@ Hãy rà soát kỹ lưỡng và trả về kết quả kiểm định chính t�
         parsed.summary ||
         (finalIsClean
           ? 'Bài viết đã được kiểm duyệt nghiêm ngặt: 100% chuẩn chính tả, ngữ pháp và dấu câu.'
-          : \`Đã phát hiện \${finalErrorCount} điểm chính tả / dấu câu cần khắc phục trước khi xuất bản.\`),
+          : `Đã phát hiện ${finalErrorCount} điểm chính tả / dấu câu cần khắc phục trước khi xuất bản.`),
       checkedAt: new Date().toISOString(),
     };
   } catch (err) {
@@ -370,7 +370,7 @@ Hãy rà soát kỹ lưỡng và trả về kết quả kiểm định chính t�
       correctedContent: contentHeuristic.cleanedText,
       summary: isClean
         ? 'Đã kiểm tra qua bộ lọc quy chuẩn: 100% đạt chuẩn chính tả.'
-        : \`Phát hiện \${initialIssues.length} điểm cần chuẩn hóa dấu câu và từ ngữ.\`,
+        : `Phát hiện ${initialIssues.length} điểm cần chuẩn hóa dấu câu và từ ngữ.`,
       checkedAt: new Date().toISOString(),
     };
   }
