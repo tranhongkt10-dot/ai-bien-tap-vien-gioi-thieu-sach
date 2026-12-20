@@ -39,12 +39,12 @@ export const MasterPromptHub: React.FC<MasterPromptHubProps> = ({
   const negativePrompt = posterResult?.negativePrompt || 'ugly, deformed, blurry, low quality, bad anatomy, text watermarks, gibberish characters, extra limbs, signature, frame borders';
 
   // Format prompts for specific AI image generators
-  const midjourneyPrompt = \`/imagine prompt: \${englishPrompt} --ar 2:3 --v 6.0 --style raw --s 250\`;
-  const dalle3Prompt = \`A vertical book promotion poster artwork. \${englishPrompt} Leave negative copy space at top and bottom for text. High quality digital illustration.\`;
-  const geminiPrompt = \`\${englishPrompt}. 8k resolution, cinematic lighting, sharp focus, digital storytelling art.\`;
-  const sdPrompt = \`\${englishPrompt}, masterpiece, highly detailed, sharp focus, 8k resolution
-Negative prompt: \${negativePrompt}\`;
-  const canvaPrompt = \`\${englishPrompt}. Vibrant colors, children storybook illustration style.\`;
+  const midjourneyPrompt = `/imagine prompt: ${englishPrompt} --ar 2:3 --v 6.0 --style raw --s 250`;
+  const dalle3Prompt = `A vertical book promotion poster artwork. ${englishPrompt} Leave negative copy space at top and bottom for text. High quality digital illustration.`;
+  const geminiPrompt = `${englishPrompt}. 8k resolution, cinematic lighting, sharp focus, digital storytelling art.`;
+  const sdPrompt = `${englishPrompt}, masterpiece, highly detailed, sharp focus, 8k resolution
+Negative prompt: ${negativePrompt}`;
+  const canvaPrompt = `${englishPrompt}. Vibrant colors, children storybook illustration style.`;
 
   const copyToClipboard = (text: string, key: string) => {
     navigator.clipboard.writeText(text);
@@ -53,46 +53,46 @@ Negative prompt: \${negativePrompt}\`;
   };
 
   const handleDownloadPromptFile = () => {
-    const content = \`============================================================
+    const content = `============================================================
 MASTER POSTER PROMPT HUB - THƯ VIỆN TIỂU HỌC TRẦN QUỐC TOẢN
-TÁC PHẨM: \${metadata.title} | TÁC GIẢ: \${metadata.author}
+TÁC PHẨM: ${metadata.title} | TÁC GIẢ: ${metadata.author}
 QUY TRÌNH: GEMINI FREE ➔ ĐỌC SÁCH ➔ BOOK DNA ➔ VISUAL DNA ➔ MASTER PROMPT
 ============================================================
 
 1. MASTER PROMPT (TIẾNG ANH CHUẨN PHÒNG THU):
 ------------------------------------------------------------
-\${englishPrompt}
+${englishPrompt}
 
 2. DIỄN GIẢI NGHĨA TIẾNG VIỆT (DÀNH CHO BIÊN TẬP & THƯ VIỆN):
 ------------------------------------------------------------
-\${vietnamesePrompt}
+${vietnamesePrompt}
 
 3. NEGATIVE PROMPT (KHÓA LỖI & CHỐNG BIẾN DẠNG):
 ------------------------------------------------------------
-\${negativePrompt}
+${negativePrompt}
 
 4. PROMPT THEO TỪNG CÔNG CỤ TẠO ẢNH PHỔ BIẾN:
 ------------------------------------------------------------
 [A] MIDJOURNEY V6:
-\${midjourneyPrompt}
+${midjourneyPrompt}
 
 [B] GOOGLE GEMINI / IMAGEN 3:
-\${geminiPrompt}
+${geminiPrompt}
 
 [C] DALL-E 3 / BING IMAGE CREATOR:
-\${dalle3Prompt}
+${dalle3Prompt}
 
 [D] STABLE DIFFUSION XL:
-\${sdPrompt}
+${sdPrompt}
 
 ============================================================
 NVTV: TRẦN NỮ THỦY HỒNG • TRƯỜNG TIỂU HỌC TRẦN QUỐC TOẢN
-============================================================\`;
+============================================================`;
 
     const blob = new Blob([content], { type: 'text/plain;charset=utf-8' });
     const link = document.createElement('a');
     link.href = URL.createObjectURL(blob);
-    link.download = \`Master_Prompt_\${metadata.title.replace(/\\s+/g, '_')}.txt\`;
+    link.download = `Master_Prompt_${metadata.title.replace(/\\s+/g, '_')}.txt`;
     link.click();
   };
 
@@ -128,7 +128,7 @@ NVTV: TRẦN NỮ THỦY HỒNG • TRƯỜNG TIỂU HỌC TRẦN QUỐC TOẢN
               className="px-3 py-2 rounded-xl bg-stone-800 hover:bg-stone-700 text-amber-300 font-semibold text-xs flex items-center gap-1.5 border border-stone-700 transition disabled:opacity-50"
               title="Tái tạo Master Prompt bằng Gemini"
             >
-              <Zap className={\`w-3.5 h-3.5 \${isRefreshing ? 'animate-spin' : ''}\`} />
+              <Zap className={`w-3.5 h-3.5 ${isRefreshing ? 'animate-spin' : ''}`} />
               <span>{isRefreshing ? 'Đang Tính Toán...' : 'Làm Mới Prompt'}</span>
             </button>
           )}
@@ -150,11 +150,11 @@ NVTV: TRẦN NỮ THỦY HỒNG • TRƯỜNG TIỂU HỌC TRẦN QUỐC TOẢN
         <button
           type="button"
           onClick={() => setActivePromptTab('english')}
-          className={\`px-3.5 py-1.5 rounded-xl text-xs font-bold flex items-center gap-1.5 transition \${
+          className={`px-3.5 py-1.5 rounded-xl text-xs font-bold flex items-center gap-1.5 transition ${
             activePromptTab === 'english'
               ? 'bg-rose-600 text-white shadow-md'
               : 'bg-stone-950 hover:bg-stone-800 text-stone-400 hover:text-stone-200 border border-stone-800'
-          }\`}
+          }`}
         >
           <Code2 className="w-3.5 h-3.5" />
           <span>Master Prompt Tiếng Anh (Chính)</span>
@@ -163,11 +163,11 @@ NVTV: TRẦN NỮ THỦY HỒNG • TRƯỜNG TIỂU HỌC TRẦN QUỐC TOẢN
         <button
           type="button"
           onClick={() => setActivePromptTab('vietnamese')}
-          className={\`px-3.5 py-1.5 rounded-xl text-xs font-bold flex items-center gap-1.5 transition \${
+          className={`px-3.5 py-1.5 rounded-xl text-xs font-bold flex items-center gap-1.5 transition ${
             activePromptTab === 'vietnamese'
               ? 'bg-rose-600 text-white shadow-md'
               : 'bg-stone-950 hover:bg-stone-800 text-stone-400 hover:text-stone-200 border border-stone-800'
-          }\`}
+          }`}
         >
           <Globe className="w-3.5 h-3.5 text-amber-400" />
           <span>Diễn Giải Tiếng Việt (Thư Viện)</span>
@@ -176,11 +176,11 @@ NVTV: TRẦN NỮ THỦY HỒNG • TRƯỜNG TIỂU HỌC TRẦN QUỐC TOẢN
         <button
           type="button"
           onClick={() => setActivePromptTab('negative')}
-          className={\`px-3.5 py-1.5 rounded-xl text-xs font-bold flex items-center gap-1.5 transition \${
+          className={`px-3.5 py-1.5 rounded-xl text-xs font-bold flex items-center gap-1.5 transition ${
             activePromptTab === 'negative'
               ? 'bg-rose-600 text-white shadow-md'
               : 'bg-stone-950 hover:bg-stone-800 text-stone-400 hover:text-stone-200 border border-stone-800'
-          }\`}
+          }`}
         >
           <ShieldCheck className="w-3.5 h-3.5 text-emerald-400" />
           <span>Negative Prompt (Khóa Lỗi)</span>
@@ -189,11 +189,11 @@ NVTV: TRẦN NỮ THỦY HỒNG • TRƯỜNG TIỂU HỌC TRẦN QUỐC TOẢN
         <button
           type="button"
           onClick={() => setActivePromptTab('engines')}
-          className={\`px-3.5 py-1.5 rounded-xl text-xs font-bold flex items-center gap-1.5 transition \${
+          className={`px-3.5 py-1.5 rounded-xl text-xs font-bold flex items-center gap-1.5 transition ${
             activePromptTab === 'engines'
               ? 'bg-rose-600 text-white shadow-md'
               : 'bg-stone-950 hover:bg-stone-800 text-stone-400 hover:text-stone-200 border border-stone-800'
-          }\`}
+          }`}
         >
           <Sparkles className="w-3.5 h-3.5 text-sky-400" />
           <span>1-Click Copy Theo Nền Tảng (Midjourney / DALL-E / Bing)</span>
