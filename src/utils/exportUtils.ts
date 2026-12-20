@@ -92,8 +92,8 @@ function titleParagraph(text: string): Paragraph {
   });
 }
 
-function metadataParagraph(label: string, value?: string): Paragraph | null {
-  if (!value || !value.trim()) return null;
+function metadataParagraph(label: string, value?: string): Paragraph {
+  if (!value || !value.trim()) return new Paragraph({ spacing: { after: 0 } });
   return new Paragraph({
     spacing: { after: 80 },
     children: [
