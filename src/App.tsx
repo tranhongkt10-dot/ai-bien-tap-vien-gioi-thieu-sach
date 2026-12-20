@@ -100,7 +100,7 @@ export default function App() {
     setError(null);
 
     try {
-      const response = await fetch('/api/generate-introduction', {
+      const response = await fetch('${import.meta.env.VITE_API_BASE_URL || ''}/api/generate-introduction', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
@@ -141,7 +141,7 @@ export default function App() {
           : customPrompt,
       };
 
-      const response = await fetch('/api/generate-introduction', {
+      const response = await fetch('${import.meta.env.VITE_API_BASE_URL || ''}/api/generate-introduction', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
@@ -175,7 +175,7 @@ export default function App() {
     setError(null);
 
     try {
-      const response = await fetch('/api/generate-introduction', {
+      const response = await fetch('${import.meta.env.VITE_API_BASE_URL || ''}/api/generate-introduction', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
