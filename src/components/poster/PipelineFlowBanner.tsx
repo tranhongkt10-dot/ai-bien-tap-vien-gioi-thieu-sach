@@ -45,7 +45,7 @@ export const PipelineFlowBanner: React.FC<PipelineFlowBannerProps> = ({
             disabled={isProcessing || !complete}
             className="inline-flex items-center justify-center gap-2 rounded-xl bg-white px-4 py-2.5 text-xs font-black text-indigo-950 transition hover:bg-indigo-50 disabled:cursor-not-allowed disabled:opacity-50"
           >
-            <RefreshCw className={\`h-4 w-4 \${isProcessing ? 'animate-spin' : ''}\`} />
+            <RefreshCw className={`h-4 w-4 ${isProcessing ? 'animate-spin' : ''}`} />
             {isProcessing ? 'Đang phân tích...' : 'Phân tích lại nội dung'}
           </button>
         </div>
@@ -54,7 +54,7 @@ export const PipelineFlowBanner: React.FC<PipelineFlowBannerProps> = ({
       <div className="grid grid-cols-1 gap-2 p-4 sm:grid-cols-5 sm:gap-0">
         {stages.map(({ label, note, Icon }, index) => (
           <div key={label} className="relative flex items-center gap-3 rounded-xl p-3 sm:flex-col sm:items-center sm:text-center">
-            <div className={\`flex h-10 w-10 flex-none items-center justify-center rounded-2xl \${index === 4 && ready ? 'bg-emerald-100 text-emerald-700' : 'bg-indigo-50 text-indigo-700'}\`}>
+            <div className={`flex h-10 w-10 flex-none items-center justify-center rounded-2xl ${index === 4 && ready ? 'bg-emerald-100 text-emerald-700' : 'bg-indigo-50 text-indigo-700'}`}>
               {index === 4 && ready ? <CheckCircle2 className="h-5 w-5" /> : <Icon className="h-5 w-5" />}
             </div>
             <div>
