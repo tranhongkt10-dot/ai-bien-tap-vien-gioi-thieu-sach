@@ -51,11 +51,11 @@ export const HeroScene: React.FC<HeroSceneProps> = ({
             if (isEditing) handleSave();
             else setIsEditing(true);
           }}
-          className={\`px-3 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-1.5 transition border \${
+          className={`px-3 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-1.5 transition border ${
             isEditing
               ? 'bg-emerald-600 hover:bg-emerald-500 text-white border-emerald-400'
               : 'bg-stone-800 hover:bg-stone-700 text-amber-300 border-stone-700'
-          }\`}
+          }`}
         >
           {isEditing ? <Check className="w-3.5 h-3.5" /> : <Edit2 className="w-3.5 h-3.5" />}
           <span>{isEditing ? 'Lưu Thiết Kế Cảnh' : 'Chỉnh Sửa Chi Tiết Cảnh'}</span>
