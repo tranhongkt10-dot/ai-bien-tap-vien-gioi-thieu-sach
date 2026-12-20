@@ -249,7 +249,7 @@ export async function extractAndBuildPosterData(params: {
 
   // 1. Call server API to perform in-depth analysis using Gemini if available
   try {
-    const res = await fetch('/api/poster/analyze-dna', {
+    const res = await fetch('${import.meta.env.VITE_API_BASE_URL || ''}/api/poster/analyze-dna', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
