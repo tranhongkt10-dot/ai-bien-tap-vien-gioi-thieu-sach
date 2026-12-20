@@ -34,7 +34,7 @@ export async function checkImageModelAvailability(model = DEFAULT_IMAGE_MODEL): 
   statusMessage: string;
 }> {
   try {
-    const res = await fetch(`/api/poster/models?model=${encodeURIComponent(model)}`, {
+    const res = await fetch(`${import.meta.env.VITE_API_BASE_URL || ''}/api/poster/models?model=${encodeURIComponent(model)}`, {
       method: 'GET',
       headers: { 'Content-Type': 'application/json' },
     });
@@ -73,7 +73,7 @@ export async function generatePosterArtwork(payload: GenerateImagePayload): Prom
   const selectedModel = payload.model || DEFAULT_IMAGE_MODEL;
 
   try {
-    const res = await fetch('/api/poster/generate-image', {
+    const res = await fetch('${import.meta.env.VITE_API_BASE_URL || ''}/api/poster/generate-image', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(payload),
@@ -166,7 +166,7 @@ export const generatePosterImageDirect = generatePosterArtwork;
 export async function runDiagnosticTest(model = DEFAULT_IMAGE_MODEL): Promise<GenerateImageResult> {
   const startTime = Date.now();
   try {
-    const res = await fetch('/api/poster/test-diagnostic', {
+    const res = await fetch('${import.meta.env.VITE_API_BASE_URL || ''}/api/poster/test-diagnostic', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ model }),
