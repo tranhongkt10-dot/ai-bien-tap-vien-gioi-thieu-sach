@@ -299,25 +299,25 @@ export const SpellCheckPublishModal: React.FC<SpellCheckPublishModalProps> = ({
             <div className="flex items-center border-b border-stone-800 gap-2">
               <button
                 onClick={() => setActiveTab('issues')}
-                className={\`flex items-center gap-2 px-4 py-2.5 font-semibold text-xs sm:text-sm border-b-2 transition cursor-pointer \${
+                className={`flex items-center gap-2 px-4 py-2.5 font-semibold text-xs sm:text-sm border-b-2 transition cursor-pointer ${
                   activeTab === 'issues'
                     ? 'border-amber-500 text-amber-300 bg-stone-950/40'
                     : 'border-transparent text-stone-400 hover:text-stone-200'
-                }\`}
+                }`}
               >
                 <AlertTriangle className="w-4 h-4" />
                 <span>
-                  Danh Sách Lỗi & Đề Xuất {visibleIssues.length > 0 ? \`(\${visibleIssues.length})\` : '(0)'}
+                  Danh Sách Lỗi & Đề Xuất {visibleIssues.length > 0 ? `(${visibleIssues.length})` : '(0)'}
                 </span>
               </button>
 
               <button
                 onClick={() => setActiveTab('compare')}
-                className={\`flex items-center gap-2 px-4 py-2.5 font-semibold text-xs sm:text-sm border-b-2 transition cursor-pointer \${
+                className={`flex items-center gap-2 px-4 py-2.5 font-semibold text-xs sm:text-sm border-b-2 transition cursor-pointer ${
                   activeTab === 'compare'
                     ? 'border-amber-500 text-amber-300 bg-stone-950/40'
                     : 'border-transparent text-stone-400 hover:text-stone-200'
-                }\`}
+                }`}
               >
                 <Columns className="w-4 h-4" />
                 <span>So Sánh Trước & Sau Khi Chuẩn Hóa</span>
@@ -325,11 +325,11 @@ export const SpellCheckPublishModal: React.FC<SpellCheckPublishModalProps> = ({
 
               <button
                 onClick={() => setActiveTab('editor')}
-                className={\`flex items-center gap-2 px-4 py-2.5 font-semibold text-xs sm:text-sm border-b-2 transition cursor-pointer \${
+                className={`flex items-center gap-2 px-4 py-2.5 font-semibold text-xs sm:text-sm border-b-2 transition cursor-pointer ${
                   activeTab === 'editor'
                     ? 'border-amber-500 text-amber-300 bg-stone-950/40'
                     : 'border-transparent text-stone-400 hover:text-stone-200'
-                }\`}
+                }`}
               >
                 <Edit3 className="w-4 h-4" />
                 <span>Trực Tiếp Chỉnh Sửa Bài Viết</span>
