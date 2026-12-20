@@ -30,7 +30,7 @@ export const VideoScriptTab: React.FC<VideoScriptTabProps> = ({
     setError(null);
 
     try {
-      const response = await fetch('/api/generate-video-script', {
+      const response = await fetch('${import.meta.env.VITE_API_BASE_URL || ''}/api/generate-video-script', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
