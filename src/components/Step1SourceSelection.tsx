@@ -281,11 +281,11 @@ export const Step1SourceSelection: React.FC<Step1Props> = ({
           <button
             type="button"
             onClick={() => setActiveTab('online')}
-            className={\`flex items-center gap-2 px-4 py-2.5 rounded-xl font-medium text-sm transition-all cursor-pointer \${
+            className={`flex items-center gap-2 px-4 py-2.5 rounded-xl font-medium text-sm transition-all cursor-pointer ${
               activeTab === 'online'
                 ? 'bg-linear-to-r from-amber-600 via-amber-500 to-amber-700 text-white shadow-lg shadow-amber-950/50 font-bold ring-2 ring-amber-400'
                 : 'bg-stone-800/80 text-amber-200 hover:text-white hover:bg-stone-800 border border-amber-600/30'
-            }\`}
+            }`}
           >
             <Globe className="w-4 h-4 text-amber-300" />
             <span>Đọc Sách Trực Tuyến & Viết Bài</span>
@@ -297,11 +297,11 @@ export const Step1SourceSelection: React.FC<Step1Props> = ({
           <button
             type="button"
             onClick={() => setActiveTab('sample')}
-            className={\`flex items-center gap-2 px-4 py-2.5 rounded-xl font-medium text-sm transition-all cursor-pointer \${
+            className={`flex items-center gap-2 px-4 py-2.5 rounded-xl font-medium text-sm transition-all cursor-pointer ${
               activeTab === 'sample'
                 ? 'bg-amber-600 text-white shadow-md font-semibold'
                 : 'bg-stone-800/60 text-stone-400 hover:text-stone-200 hover:bg-stone-800'
-            }\`}
+            }`}
           >
             <BookMarked className="w-4 h-4" />
             <span>Kho Sách Mẫu ({SAMPLE_BOOKS.length} cuốn)</span>
@@ -310,11 +310,11 @@ export const Step1SourceSelection: React.FC<Step1Props> = ({
           <button
             type="button"
             onClick={() => setActiveTab('upload')}
-            className={\`flex items-center gap-2 px-4 py-2.5 rounded-xl font-medium text-sm transition-all cursor-pointer \${
+            className={`flex items-center gap-2 px-4 py-2.5 rounded-xl font-medium text-sm transition-all cursor-pointer ${
               activeTab === 'upload'
                 ? 'bg-amber-600 text-white shadow-md font-semibold'
                 : 'bg-stone-800/60 text-stone-400 hover:text-stone-200 hover:bg-stone-800'
-            }\`}
+            }`}
           >
             <FileUp className="w-4 h-4" />
             <span>Tải File PDF / Ảnh Bìa</span>
@@ -323,11 +323,11 @@ export const Step1SourceSelection: React.FC<Step1Props> = ({
           <button
             type="button"
             onClick={() => setActiveTab('text')}
-            className={\`flex items-center gap-2 px-4 py-2.5 rounded-xl font-medium text-sm transition-all cursor-pointer \${
+            className={`flex items-center gap-2 px-4 py-2.5 rounded-xl font-medium text-sm transition-all cursor-pointer ${
               activeTab === 'text'
                 ? 'bg-amber-600 text-white shadow-md font-semibold'
                 : 'bg-stone-800/60 text-stone-400 hover:text-stone-200 hover:bg-stone-800'
-            }\`}
+            }`}
           >
             <FileText className="w-4 h-4" />
             <span>Dán Văn Bản Sách</span>
@@ -432,16 +432,16 @@ export const Step1SourceSelection: React.FC<Step1Props> = ({
                       key={b.id}
                       type="button"
                       onClick={() => handleSelectCuratedBook(b)}
-                      className={\`text-left p-3.5 rounded-2xl transition cursor-pointer border flex flex-col justify-between gap-2 \${
+                      className={`text-left p-3.5 rounded-2xl transition cursor-pointer border flex flex-col justify-between gap-2 ${
                         isSelected
                           ? 'bg-gradient-to-br from-amber-950/80 to-stone-900 border-amber-500 shadow-md ring-1 ring-amber-400'
                           : 'bg-stone-950/60 border-stone-800/80 hover:bg-stone-900 hover:border-amber-500/40 text-stone-300'
-                      }\`}
+                      }`}
                     >
                       <div className="space-y-1">
                         <div className="flex items-start justify-between gap-2">
                           <span className="text-xl shrink-0">{b.coverEmoji}</span>
-                          <span className={\`text-[10px] px-2 py-0.5 rounded-full font-bold border \${b.badgeColor}\`}>
+                          <span className={`text-[10px] px-2 py-0.5 rounded-full font-bold border ${b.badgeColor}`}>
                             {b.gradeBadge}
                           </span>
                         </div>
@@ -481,16 +481,16 @@ export const Step1SourceSelection: React.FC<Step1Props> = ({
                 </div>
 
                 <div className="grid grid-cols-1 sm:grid-cols-4 gap-2 text-xs pt-1">
-                  <div className={\`p-2 rounded-xl border \${onlineLoadingStage >= 1 ? 'bg-amber-600/30 border-amber-500 text-amber-200' : 'bg-stone-900 border-stone-800 text-stone-500'}\`}>
+                  <div className={`p-2 rounded-xl border ${onlineLoadingStage >= 1 ? 'bg-amber-600/30 border-amber-500 text-amber-200' : 'bg-stone-900 border-stone-800 text-stone-500'}`}>
                     1. Tìm kiếm & tải tác phẩm online
                   </div>
-                  <div className={\`p-2 rounded-xl border \${onlineLoadingStage >= 2 ? 'bg-amber-600/30 border-amber-500 text-amber-200' : 'bg-stone-900 border-stone-800 text-stone-500'}\`}>
+                  <div className={`p-2 rounded-xl border ${onlineLoadingStage >= 2 ? 'bg-amber-600/30 border-amber-500 text-amber-200' : 'bg-stone-900 border-stone-800 text-stone-500'}`}>
                     2. Đọc sâu & tái hiện các chương
                   </div>
-                  <div className={\`p-2 rounded-xl border \${onlineLoadingStage >= 3 ? 'bg-amber-600/30 border-amber-500 text-amber-200' : 'bg-stone-900 border-stone-800 text-stone-500'}\`}>
+                  <div className={`p-2 rounded-xl border ${onlineLoadingStage >= 3 ? 'bg-amber-600/30 border-amber-500 text-amber-200' : 'bg-stone-900 border-stone-800 text-stone-500'}`}>
                     3. Bóc tách Siêu dữ liệu & ADN
                   </div>
-                  <div className={\`p-2 rounded-xl border \${onlineLoadingStage >= 4 ? 'bg-amber-600/30 border-amber-500 text-amber-200' : 'bg-stone-900 border-stone-800 text-stone-500'}\`}>
+                  <div className={`p-2 rounded-xl border ${onlineLoadingStage >= 4 ? 'bg-amber-600/30 border-amber-500 text-amber-200' : 'bg-stone-900 border-stone-800 text-stone-500'}`}>
                     4. Viết bài giới thiệu hoàn chỉnh
                   </div>
                 </div>
@@ -590,18 +590,18 @@ export const Step1SourceSelection: React.FC<Step1Props> = ({
                       key={cat.id}
                       type="button"
                       onClick={() => setSelectedCategory(cat.id)}
-                      className={\`px-3 py-1.5 rounded-xl font-medium whitespace-nowrap transition-all flex items-center gap-1.5 border \${
+                      className={`px-3 py-1.5 rounded-xl font-medium whitespace-nowrap transition-all flex items-center gap-1.5 border ${
                         isActive
                           ? 'bg-amber-600 text-white border-amber-500 shadow-sm'
                           : 'bg-stone-950 text-stone-400 hover:text-stone-200 border-stone-800 hover:border-stone-700'
-                      }\`}
+                      }`}
                     >
                       <span>{cat.icon}</span>
                       <span>{cat.name}</span>
                       <span
-                        className={\`text-[10px] px-1.5 py-0.2 rounded-full font-mono \${
+                        className={`text-[10px] px-1.5 py-0.2 rounded-full font-mono ${
                           isActive ? 'bg-amber-950 text-amber-200' : 'bg-stone-800 text-stone-400'
-                        }\`}
+                        }`}
                       >
                         {count}
                       </span>
@@ -620,19 +620,19 @@ export const Step1SourceSelection: React.FC<Step1Props> = ({
                     <div
                       key={book.id}
                       onClick={() => setSelectedSampleId(book.id)}
-                      className={\`p-4 rounded-2xl border cursor-pointer transition-all flex flex-col justify-between relative group \${
+                      className={`p-4 rounded-2xl border cursor-pointer transition-all flex flex-col justify-between relative group ${
                         isSelected
                           ? 'border-amber-500 bg-amber-950/30 shadow-lg ring-2 ring-amber-500/40'
                           : 'border-stone-800 bg-stone-950/60 hover:border-stone-700 hover:bg-stone-900/80'
-                      }\`}
+                      }`}
                     >
                       {/* Top Badges */}
                       <div>
                         <div className="flex items-center justify-between mb-2 gap-2">
                           <span
-                            className={\`text-[10px] font-bold px-2 py-0.5 rounded-md border \${
+                            className={`text-[10px] font-bold px-2 py-0.5 rounded-md border ${
                               book.coverColor || 'bg-stone-800 text-stone-200 border-stone-700'
-                            }\`}
+                            }`}
                           >
                             {book.genre}
                           </span>
@@ -762,11 +762,11 @@ export const Step1SourceSelection: React.FC<Step1Props> = ({
               onDragLeave={handleDrag}
               onDragOver={handleDrag}
               onDrop={handleDrop}
-              className={\`border-2 border-dashed rounded-2xl p-8 text-center transition-all flex flex-col items-center justify-center space-y-3 \${
+              className={`border-2 border-dashed rounded-2xl p-8 text-center transition-all flex flex-col items-center justify-center space-y-3 ${
                 dragActive
                   ? 'border-amber-500 bg-amber-950/20 scale-[1.01]'
                   : 'border-stone-700 bg-stone-950/40 hover:border-stone-600'
-              }\`}
+              }`}
             >
               <div className="w-16 h-16 rounded-full bg-amber-900/30 border border-amber-800/50 flex items-center justify-center text-amber-400 mb-1">
                 <UploadCloud className="w-8 h-8" />
@@ -873,7 +873,7 @@ export const Step1SourceSelection: React.FC<Step1Props> = ({
                 </h3>
                 <p className="text-xs text-amber-300">
                   Tác giả: <strong>{previewBook.author}</strong>
-                  {previewBook.translator && \` • Dịch giả: \${previewBook.translator}\`}
+                  {previewBook.translator && ` • Dịch giả: ${previewBook.translator}`}
                   {' • '}NXB: {previewBook.publisher} ({previewBook.publishYear})
                 </p>
               </div>
