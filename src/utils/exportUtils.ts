@@ -353,7 +353,8 @@ export async function exportPosterToWordDocx(
     children.push(heading(sectionTitle));
     for (const item of items) {
       children.push(new Paragraph({
-        bullet: { indent: 360 },
+        bullet: { level: 0 },
+        indent: { left: 360, hanging: 180 },
         spacing: { after: 80 },
         children: [new TextRun({ text: cleanVietnameseTypography(item), font: 'Times New Roman', size: 22 })],
       }));
