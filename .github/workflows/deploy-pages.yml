@@ -33,6 +33,7 @@ jobs:
         run: npx vite build
         env:
           VITE_BASE_PATH: /ai-bien-tap-vien-gioi-thieu-sach/
+          VITE_API_BASE_URL: https://ai-bien-tap-vien-gioi-thieu-sach-api.onrender.com
 
       - name: Configure Pages
         uses: actions/configure-pages@v5
