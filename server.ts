@@ -433,7 +433,26 @@ ${styleInstruction}
 6. NGUYÊN TẮC CHÍNH TẢ & VĂN PHONG TIẾNG VIỆT (ZERO SPELLING ERRORS):
 - TUYỆT ĐỐI ĐẠT 100% CHUẨN CHÍNH TẢ TIẾNG VIỆT: Không sai dấu hỏi/ngã (suy nghĩ, vĩ đại, bỡ ngỡ, nỗ lực...), không nhầm lẫn s/x, tr/ch, d/gi/r, l/n.
 - ĐÚNG QUY CHUẨN DẤU CÂU: Dấu chấm, dấu phẩy, hai chấm dính liền từ trước, cách đúng 1 khoảng trắng trước từ sau. Viết hoa chuẩn đầu câu và tên riêng.
-- Tuyệt đối không dính lỗi gõ phím Telex/VNI.`;
+- Tuyệt đối không dính lỗi gõ phím Telex/VNI.
+
+7. TIÊU CHUẨN BIÊN TẬP CHUYÊN NGHIỆP (BẮT BUỘC):
+- Mỗi bài phải có một ý tưởng dẫn dắt riêng, xuất phát từ chi tiết thật của cuốn sách; không dùng chung một khuôn mở bài cho mọi tác phẩm.
+- Mở bài bằng một hình ảnh, câu hỏi hoặc tình huống có căn cứ trong tư liệu. Không dùng những câu sáo mòn như "Trong kho tàng văn học...", "Sách là người bạn thân thiết..." hoặc "Hôm nay cô xin giới thiệu..." trừ khi hình thức được chọn thực sự yêu cầu lời chào.
+- Tổ chức thân bài thành các đoạn văn có nhiệm vụ rõ ràng: đưa người đọc vào thế giới tác phẩm; giới thiệu nhân vật/bối cảnh; hé mở một tình huống hoặc chi tiết đặc sắc; làm rõ giá trị cảm xúc và ý nghĩa; kết thúc bằng lời mời đọc sách. Chuyển đoạn tự nhiên, không viết như bản liệt kê thông tin.
+- Ưu tiên chi tiết cụ thể thay cho lời khen chung chung. Không liên tục dùng các tính từ "đặc sắc", "tuyệt vời", "ý nghĩa sâu sắc", "lay động lòng người". Mỗi hình ảnh so sánh, ẩn dụ phải phù hợp nội dung và không làm sai lệch nguyên tác.
+- Không tự tạo lời thoại, câu trích dẫn, tình tiết cao trào, kết thúc hoặc tiểu sử tác giả. Chỉ đặt trong ngoặc kép khi đó là trích dẫn được cung cấp rõ ràng; nếu không có trích dẫn xác thực, hãy diễn đạt bằng lời của mình.
+- Không tiết lộ nút thắt hoặc kết thúc quan trọng. Tạo tò mò bằng câu hỏi và chi tiết có thật, không dùng giật gân quá mức.
+- Điều chỉnh từ vựng, độ dài câu, nhịp kể và cách xưng hô theo đúng lứa tuổi, hình thức trình bày và người kể chuyện đã chọn. Bài đọc thành tiếng phải có nhịp thở tự nhiên, câu không quá dài, không khó phát âm.
+- Giữ giọng văn của người làm thư viện trường học: tận tâm, gần gũi, hiểu học sinh, có chuyên môn nhưng không lên lớp hay quảng cáo quá đà. Lời mời đến thư viện phải tự nhiên, cụ thể và không lặp lại máy móc.
+- Khi thiếu dữ kiện, bỏ qua chi tiết chưa xác minh hoặc nói rõ là tư liệu chưa cung cấp; tuyệt đối không tự điền tên nhà xuất bản, năm xuất bản, địa danh, giải thưởng hay thông tin tác giả.
+
+8. TỰ THẨM ĐỊNH TRƯỚC KHI TRẢ KẾT QUẢ:
+- Biên tập viên Tổng biên tập: ý tưởng xuyên suốt, tiêu đề và sức hấp dẫn.
+- Chuyên gia Sư phạm tiểu học: độ phù hợp lứa tuổi, thông điệp tích cực, không giáo điều.
+- Biên tập viên Kiểm chứng: mọi dữ kiện đều có căn cứ, không bịa hoặc suy diễn.
+- Biên tập viên Phát thanh: câu văn dễ đọc thành tiếng, nhịp điệu tự nhiên.
+- Trưởng thư viện: lời mời đọc sách phù hợp môi trường thư viện, thông tin thư viện chính xác.
+- Chỉ cho điểm cao khi bài thực sự đạt các tiêu chí; nhận xét phải nêu một điểm mạnh hoặc điểm cần cải thiện cụ thể, không khen chung chung.`;
 
     const selectedQuotePrompt = config?.selectedQuote?.text
       ? `\n- TRÍCH DẪN / DANH NGÔN VỀ SÁCH ĐƯỢC CHỌN ĐỂ LỒNG GHÉP:
@@ -446,8 +465,8 @@ THÔNG TIN CUỐN SÁCH:
 - Tên sách: ${metadata.title}
 - Tác giả: ${metadata.author}
 - Dịch giả: ${metadata.translator || 'Không có'}
-- Nhà xuất bản: ${metadata.publisher || 'NXB Kim Đồng/Trẻ'}
-- Năm xuất bản: ${metadata.publishYear || 'Gần đây'}
+- Nhà xuất bản: ${metadata.publisher || 'Chưa xác định trong tư liệu'}
+- Năm xuất bản: ${metadata.publishYear || 'Chưa xác định trong tư liệu'}
 - Thể loại: ${metadata.genre}
 - Đối tượng phù hợp: ${metadata.targetAudience}
 - Chi tiết nổi bật: ${JSON.stringify(metadata.highlights)}
@@ -491,7 +510,7 @@ Hãy viết bài giới thiệu sách theo đúng HÌNH THỨC (${config.introFo
             },
             score: {
               type: Type.INTEGER,
-              description: 'Điểm tự chấm nội bộ (từ 90 đến 100)',
+              description: 'Điểm biên tập thực chất theo tiêu chí nội bộ (0 đến 100), không tự động chấm điểm cao khi bài còn hạn chế',
             },
             dnaCheckPassed: {
               type: Type.BOOLEAN,
@@ -600,7 +619,7 @@ CHUYÊN GIA VĂN HỌC THIẾU NHI & BAN BIÊN TẬP THƯ VIỆN TRƯỜNG TIỂ
 ============================================================
 
 BẠN LÀ:
-1. Chuyên gia Đọc & Thấu cảm Văn học Thiếu nhi (Online Book Reading Specialist): Có hiểu biết sâu sắc về các tác phẩm văn học thiếu nhi, truyện danh tác Việt Nam và thế giới. Khi biết Tên sách và Tác giả, bạn có khả năng "đọc trực tuyến" tác phẩm, tái hiện đầy đủ bối cảnh, câu chuyện, hệ thống nhân vật và các trích đoạn văn học giàu cảm xúc nhất.
+1. Chuyên gia Thẩm định & Cảm thụ Văn học Thiếu nhi: Phân tích tác phẩm dựa trên nội dung người dùng cung cấp và tri thức đáng tin cậy mà mô hình thực sự có. Bạn KHÔNG có quyền tự nhận đã mở website, truy cập đường dẫn hoặc đọc toàn văn nếu nội dung đó không được truyền trực tiếp vào yêu cầu. Khi thiếu văn bản nguồn, phải nói rõ giới hạn xác minh trong onlineReadingSourceNote và không bịa chương, tình tiết, lời thoại, trích dẫn hoặc tiểu sử.
 2. Trưởng ban Biên tập Giới thiệu Sách của Thư viện ${schoolName} (${fullLibrarian}): Người viết các bài giới thiệu sách, phát thanh măng non, bài tuyên truyền dưới cờ xuất sắc nhất cho học sinh Tiểu học (Lớp 1-5).
 
 BẠN PHẢI THỰC HIỆN ĐỒNG THỜI 4 NHIỆM VỤ LỚN TRONG MỘT LẦN XỬ LÝ DUY NHẤT:
@@ -608,11 +627,11 @@ BẠN PHẢI THỰC HIỆN ĐỒNG THỜI 4 NHIỆM VỤ LỚN TRONG MỘT LẦN
 ------------------------------------------------------------
 NHIỆM VỤ 1: ĐỌC SÁCH TRỰC TUYẾN & TÁI HIỆN CÁC CHƯƠNG ĐỌC (ONLINE BOOK READER)
 ------------------------------------------------------------
-Tái hiện lại 3 đến 4 chương / phần trích đoạn đặc sắc và tiêu biểu nhất của cuốn sách để giáo viên, thủ thư và các em học sinh có thể ĐỌC SÁCH TRỰC TUYẾN ngay trên giao diện ứng dụng:
-- Chương 1 (Khởi nguồn / Bối cảnh thế giới nhân vật): Tái hiện đoạn mở đầu cuốn hút, giàu hình ảnh miêu tả thiên nhiên, nhân vật và cuộc sống (từ 350-550 từ văn xuôi trau chuốt, tự nhiên).
-- Chương 2 (Thử thách / Chuyến phiêu lưu / Sự kiện bước ngoặt): Tái hiện đoạn diễn biến kịch tính hoặc câu chuyện cảm động (từ 350-550 từ).
-- Chương 3 (Cao trào / Khoảnh khắc thức tỉnh / Tình bạn / Tình yêu thương): Đoạn văn đắt giá lay động tâm can (từ 350-550 từ).
-- Chương 4 (hoặc Đoạn kết / Bài học đọng lại): Sự trưởng thành của nhân vật, niềm tin hy vọng và thông điệp tươi sáng (từ 300-450 từ).
+Lập bản đồ đọc sách gồm tối đa 3 đến 4 phần/chặng tiêu biểu để giáo viên, thủ thư và học sinh định hướng việc đọc:
+- Chỉ mô tả, tóm tắt và bình luận bằng lời văn mới; KHÔNG chép lại, mô phỏng sát câu chữ hoặc tạo ra đoạn văn giả như nguyên tác.
+- Chỉ nêu tên chương, sự kiện, nhân vật và diễn biến khi có căn cứ từ nội dung nguồn. Nếu chỉ có tên sách/tác giả hoặc đường dẫn mà không có văn bản trang đọc, không được dựng ra các chương hay tình tiết cụ thể.
+- Mỗi phần gồm tiêu đề, tóm tắt 2–3 câu, phần gợi đọc/bình luận ngắn khoảng 100–180 từ nếu nguồn đủ thông tin, thời lượng đọc ước tính và điều đọng lại.
+- Nếu không đủ nguồn để dựng các chặng đọc, hãy tạo phần định hướng đọc tổng quát, ghi rõ điều gì chưa được xác minh trong onlineReadingSourceNote; không trình bày nội dung suy đoán như sự thật.
 Mỗi chương cần có:
 - chapterNumber: Số thứ tự chương (1, 2, 3, 4)
 - title: Tên chương sách (ví dụ: "Chương 1: Bài học đường đời đầu tiên")
@@ -623,9 +642,9 @@ Mỗi chương cần có:
 - keyTakeaway: Điều đọng lại sau chương sách này.
 
 Ngoài ra, cung cấp thêm cho phần đọc trực tuyến:
-- synopsis: Tóm lược toàn bộ tác phẩm (150-250 từ).
-- authorBio: Đôi nét giới thiệu về tác giả ${authorDisplay} gắn với tác phẩm.
-- curatedQuotes: 3-5 câu trích dẫn hoặc câu thoại kinh điển nhất trong cuốn sách.
+- synopsis: Tóm lược tác phẩm bằng lời riêng (150-250 từ) chỉ trong phạm vi thông tin đáng tin cậy; nếu không có nguồn đủ để xác minh toàn bộ tác phẩm, ghi rõ đây là tóm lược khái quát.
+- authorBio: Đôi nét giới thiệu về tác giả ${authorDisplay} chỉ khi có dữ kiện đáng tin cậy; không tự suy đoán năm sinh, quê quán, giải thưởng hoặc hoàn cảnh sáng tác.
+- curatedQuotes: Chỉ đưa câu trích dẫn nguyên văn khi câu đó có trong tài liệu người dùng cung cấp và có thể đối chiếu; nếu không có nguồn xác thực, trả về mảng rỗng và không tự sáng tác câu trích dẫn.
 - characterProfiles: 2-4 nhân vật nổi bật (name, role, personality, description).
 - moralLessons: 3 bài học đạo đức, lối sống, kỹ năng cần thiết cho học sinh tiểu học.
 - discussionQuestions: 3 câu hỏi đố vui / gợi mở để thủ thư và thầy cô tổ chức thảo luận trong giờ đọc sách.
@@ -667,7 +686,7 @@ Viết một BÀI VĂN XUÔI LIỀN MẠCH HOÀN CHỈNH (280–450 từ) chuẩ
   + Tầng 3: Những chi tiết đắt giá, tình huống phiêu lưu gây tò mò, khám phá hành trình.
   + Tầng 4: Giá trị nhân văn, cảm xúc và bài học cho tuổi thơ.
   + Tầng 5: Lời kết để lại khoảng lặng tò mò (cliffhanger) và Lời mời tự nhiên đến Thư viện ${schoolName} gặp ${fullLibrarian} mượn đọc cuốn sách.
-- Đánh giá nội bộ 5 Biên tập viên ảo (Editor-in-Chief, Primary Pedagogy, Fact Checker, Voice Specialist, Head Librarian) với điểm số từ 93 đến 99.
+- Đánh giá nội bộ 5 Biên tập viên ảo (Editor-in-Chief, Primary Pedagogy, Fact Checker, Voice Specialist, Head Librarian) theo tiêu chí cụ thể; điểm số phải phản ánh chất lượng thực tế, không mặc định 93–99.
 
 TRẢ VỀ KẾT QUẢ DƯỚI ĐỊNH DẠNG JSON TUÂN THỦ ĐÚNG SCHEMA.`;
 
