@@ -146,7 +146,7 @@ export const Step1SourceSelection: React.FC<Step1Props> = ({
 
     try {
       const librarySettings = getSavedLibrarySettings();
-      const response = await fetch('${import.meta.env.VITE_API_BASE_URL || ''}/api/read-and-review-online', {
+      const response = await fetch(`${import.meta.env.VITE_API_BASE_URL || ''}/api/read-and-review-online`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
@@ -233,7 +233,7 @@ export const Step1SourceSelection: React.FC<Step1Props> = ({
         };
       }
 
-      const response = await fetch('${import.meta.env.VITE_API_BASE_URL || ''}/api/analyze-book', {
+      const response = await fetch(`${import.meta.env.VITE_API_BASE_URL || ''}/api/analyze-book`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(bodyData),
