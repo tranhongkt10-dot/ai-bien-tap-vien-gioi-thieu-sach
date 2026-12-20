@@ -9,6 +9,8 @@ services:
     envVars:
       - key: NODE_ENV
         value: production
+      - key: VITE_BASE_PATH
+        value: /
       - key: CORS_ORIGIN
         value: https://tranhongkt10-dot.github.io
       - key: GEMINI_API_KEY
