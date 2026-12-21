@@ -366,9 +366,7 @@ export const Step3DnaAndConfig: React.FC<Step3Props> = ({
             </p>
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
-            {NARRATIVE_STYLES.filter((s) =>
-              ['ai_auto', 'vivid_storytelling', 'letter_to_readers', 'character_portrait', 'reflective_insight', 'interactive_challenge', 'adventure_experience'].includes(s.id)
-            ).map((s) => {
+            {NARRATIVE_STYLES.map((s) => {
               const isSelected = narrativeStyle === s.id;
               return (
                 <button
@@ -466,66 +464,6 @@ export const Step3DnaAndConfig: React.FC<Step3Props> = ({
               })}
             </div>
           </div>
-        </div>
-
-        {/* ========================================================================= */}
-        {/* SECTION 4: THỦ PHÁP DẪN DẮT BỔ TRỢ (15 MẪU HOOK KỂ CHUYỆN) - COLLAPSIBLE */}
-        {/* ========================================================================= */}
-        <div className="pt-2 border-t border-stone-800 space-y-3">
-          <div
-            onClick={() => setShowAdvancedHooks(!showAdvancedHooks)}
-            className="flex items-center justify-between cursor-pointer p-3 rounded-xl bg-stone-950/60 border border-stone-800 hover:border-amber-500/40 transition-colors"
-          >
-            <div className="flex items-center gap-2.5">
-              <span className="w-5 h-5 rounded-full bg-amber-500/20 text-amber-400 flex items-center justify-center text-[11px]">5</span>
-              <div>
-                <span className="text-xs font-bold text-stone-200 uppercase tracking-wider">
-                  THỦ PHÁP DẪN DẮT BỔ TRỢ (15 MẪU HOOK MỞ ĐẦU THƯ VIỆN)
-                </span>
-                <span className="ml-2 text-[11px] text-amber-400 font-mono">
-                  [Đang chọn: {NARRATIVE_STYLES.find((s) => s.id === narrativeStyle)?.name || 'AI Tự Chọn'}]
-                </span>
-              </div>
-            </div>
-            <div className="flex items-center gap-2 text-stone-400 text-xs">
-              <span>{showAdvancedHooks ? 'Thu gọn' : 'Tùy chỉnh thêm'}</span>
-              {showAdvancedHooks ? <ChevronUp className="w-4 h-4" /> : <ChevronDown className="w-4 h-4" />}
-            </div>
-          </div>
-
-          {showAdvancedHooks && (
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 max-h-72 overflow-y-auto pr-1 p-2 bg-stone-950/40 rounded-xl border border-stone-800/80">
-              {NARRATIVE_STYLES.filter((s) =>
-                !['ai_auto', 'vivid_storytelling', 'letter_to_readers', 'character_portrait', 'reflective_insight', 'interactive_challenge', 'adventure_experience'].includes(s.id)
-              ).map((s) => {
-                const isSelected = narrativeStyle === s.id;
-                return (
-                  <div
-                    key={s.id}
-                    onClick={() => setNarrativeStyle(s.id)}
-                    className={`p-3 rounded-xl border cursor-pointer transition-all flex flex-col justify-between ${
-                      isSelected
-                        ? 'border-amber-500 bg-amber-950/40 shadow-md ring-2 ring-amber-500/30'
-                        : 'border-stone-800 bg-stone-950/50 hover:bg-stone-800/60'
-                    }`}
-                  >
-                    <div>
-                      <div className="flex items-center justify-between mb-1">
-                        <span className="text-xs font-bold text-amber-200">{s.name}</span>
-                        {isSelected && <Check className="w-4 h-4 text-amber-400" />}
-                      </div>
-                      <p className="text-[11px] text-stone-300 leading-snug">{s.description}</p>
-                    </div>
-                    {s.suitableFor && (
-                      <span className="mt-2 text-[10px] text-amber-400/80 bg-amber-950/30 px-2 py-0.5 rounded border border-amber-900/30 w-fit">
-                        Phù hợp: {s.suitableFor}
-                      </span>
-                    )}
-                  </div>
-                );
-              })}
-            </div>
-          )}
         </div>
 
         {/* ========================================================================= */}
