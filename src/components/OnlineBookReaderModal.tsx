@@ -201,7 +201,7 @@ export const OnlineBookReaderModal: React.FC<OnlineBookReaderModalProps> = ({
             <div className="min-w-0">
               <div className="flex items-center gap-2">
                 <span className="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-amber-500/15 text-amber-700 dark:text-amber-300">
-                  Đọc Sách Trực Tuyến
+                  Hồ Sơ Đọc & Gợi Ý
                 </span>
                 {onlineBook.genre && (
                   <span className={`text-[10px] px-2 py-0.5 rounded-full ${currentThemeStyle.highlight}`}>
@@ -239,7 +239,7 @@ export const OnlineBookReaderModal: React.FC<OnlineBookReaderModalProps> = ({
               ) : (
                 <>
                   <Volume2 className="w-3.5 h-3.5 text-amber-600 dark:text-amber-400" />
-                  <span className="hidden sm:inline">Nghe đọc sách</span>
+                  <span className="hidden sm:inline">Nghe nội dung</span>
                 </>
               )}
             </button>
@@ -331,7 +331,7 @@ export const OnlineBookReaderModal: React.FC<OnlineBookReaderModalProps> = ({
               }`}
             >
               <BookOpen className="w-3.5 h-3.5" />
-              <span>Các Chương Đọc ({chapters.length})</span>
+              <span>Các Chặng Đọc ({chapters.length})</span>
             </button>
 
             <button
@@ -392,10 +392,10 @@ export const OnlineBookReaderModal: React.FC<OnlineBookReaderModalProps> = ({
             <aside className={`w-64 sm:w-72 border-r p-3 sm:p-4 overflow-y-auto hidden md:flex flex-col gap-2 shrink-0 ${currentThemeStyle.border}`}>
               <div className="flex items-center justify-between pb-2 border-b border-stone-200/40">
                 <span className={`text-[11px] font-bold uppercase tracking-wider ${currentThemeStyle.subtext}`}>
-                  Mục Lục Tác Phẩm
+                  Các Phần Gợi Ý
                 </span>
                 <span className="text-[10px] px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-700 dark:text-amber-300 font-medium">
-                  {chapters.length} chương
+                  {chapters.length} phần
                 </span>
               </div>
 
@@ -413,7 +413,7 @@ export const OnlineBookReaderModal: React.FC<OnlineBookReaderModalProps> = ({
                       }`}
                     >
                       <div className="flex items-center justify-between text-[11px] font-bold opacity-80">
-                        <span>Chương {ch.chapterNumber}</span>
+                        <span>Phần {ch.chapterNumber}</span>
                         <span>{ch.readingTimeMinutes || 3} phút</span>
                       </div>
                       <div className="font-serif font-bold text-xs truncate mt-0.5">
@@ -433,7 +433,7 @@ export const OnlineBookReaderModal: React.FC<OnlineBookReaderModalProps> = ({
               {onlineBook.synopsis && (
                 <div className="mt-auto pt-3 border-t border-stone-200/40 text-xs">
                   <span className={`text-[10px] font-bold uppercase ${currentThemeStyle.subtext}`}>
-                    Tóm Tắt Tác Phẩm
+                    Khái Quát Tác Phẩm
                   </span>
                   <p className={`text-[11px] mt-1 line-clamp-4 leading-relaxed ${currentThemeStyle.subtext}`}>
                     {onlineBook.synopsis}
@@ -445,12 +445,18 @@ export const OnlineBookReaderModal: React.FC<OnlineBookReaderModalProps> = ({
 
           {/* Reading Display Area */}
           <main ref={contentAreaRef} className="flex-1 p-4 sm:p-8 overflow-y-auto max-w-3xl mx-auto w-full">
+            {onlineBook.onlineReadingSourceNote && (
+              <div className="mb-5 rounded-xl border border-amber-500/30 bg-amber-500/10 px-4 py-3 text-xs leading-relaxed text-amber-900 dark:text-amber-200">
+                <strong className="block mb-1">Lưu ý về nguồn nội dung</strong>
+                {onlineBook.onlineReadingSourceNote}
+              </div>
+            )}
             {activeTab === 'chapters' && currentChapter && (
               <article className="space-y-6">
                 {/* Chapter Header */}
                 <div className="text-center pb-6 border-b border-stone-300/40 dark:border-stone-800 space-y-2">
                   <span className="text-xs uppercase tracking-widest font-bold text-amber-600 dark:text-amber-400">
-                    Chương {currentChapter.chapterNumber} trên {chapters.length} • {currentChapter.readingTimeMinutes || 3} phút đọc
+                    Phần {currentChapter.chapterNumber} trên {chapters.length} • {currentChapter.readingTimeMinutes || 3} phút đọc
                   </span>
                   <h1 className="text-xl sm:text-2xl md:text-3xl font-serif font-bold tracking-tight">
                     {currentChapter.title}
@@ -478,7 +484,7 @@ export const OnlineBookReaderModal: React.FC<OnlineBookReaderModalProps> = ({
                     <ChevronLeft className="w-4 h-4" />
                   </button>
                   <span className="font-bold">
-                    Chương {selectedChapterIdx + 1} / {chapters.length}
+                    Phần {selectedChapterIdx + 1} / {chapters.length}
                   </span>
                   <button
                     disabled={selectedChapterIdx === chapters.length - 1}
