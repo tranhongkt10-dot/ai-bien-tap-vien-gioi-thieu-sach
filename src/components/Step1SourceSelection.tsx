@@ -258,10 +258,11 @@ export const Step1SourceSelection: React.FC<Step1Props> = ({
     <div className="max-w-6xl mx-auto space-y-6">
       {/* Introduction Card */}
       <div className="bg-gradient-to-r from-amber-900/90 via-stone-900 to-amber-950 text-white rounded-2xl p-6 sm:p-8 shadow-xl border border-amber-800/40 relative overflow-hidden">
+        <img src="/ai-bien-tap-vien-gioi-thieu-sach/library-hero.svg" alt="Minh họa thư viện thiếu nhi với sách và bạn nhỏ" className="library-hero-art" />
         <div className="absolute right-0 top-0 opacity-10 translate-x-10 -translate-y-10 pointer-events-none">
           <BookMarked className="w-96 h-96 text-amber-300" />
         </div>
-        <div className="relative z-10 max-w-3xl space-y-3">
+        <div className="relative z-10 library-hero-copy space-y-3">
           <div className="inline-flex items-center gap-2 bg-amber-500/20 border border-amber-500/40 text-amber-200 px-3 py-1 rounded-full text-xs font-semibold uppercase tracking-wider">
             <Sparkles className="w-3.5 h-3.5 text-amber-400" />
             Hệ Thống Biên Tập Giới Thiệu Sách & Poster Thư Viện
