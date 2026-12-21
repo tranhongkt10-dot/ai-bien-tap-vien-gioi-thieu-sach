@@ -53,6 +53,12 @@ export type NarrativeStyleId =
   | 'librarian_memory'
   | 'unanswered_question'
   | 'memorable_moment'
+  | 'vivid_storytelling'
+  | 'letter_to_readers'
+  | 'character_portrait'
+  | 'reflective_insight'
+  | 'interactive_challenge'
+  | 'adventure_experience'
   | 'ai_auto';
 
 export type IntroPresentationFormat =
