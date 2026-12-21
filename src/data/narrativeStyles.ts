@@ -230,6 +230,42 @@ export const NARRATIVE_STYLES: NarrativeStyleInfo[] = [
     description: 'Dựng ngay một khung cảnh đắt giá nhất của tác phẩm ngay từ câu mở đầu.',
     suitableFor: 'Truyện ngắn, kịch bản, văn học cao trào',
   },
+  },
+  {
+    id: 'vivid_storytelling',
+    name: '🎨 Kể Chuyện Giàu Hình Ảnh',
+    description: 'Dẫn dắt bằng hình ảnh và chi tiết có thật trong sách; nhịp kể tự nhiên, giàu sức gợi, không thêm tình tiết.',
+    suitableFor: 'Truyện văn học, truyện thiếu nhi, sách thiên nhiên và văn hóa',
+  },
+  {
+    id: 'letter_to_readers',
+    name: '✉️ Lá Thư Gửi Bạn Đọc',
+    description: 'Viết như một bức thư thân tình gửi học sinh, gần gũi, ấm áp và có lời nhắn mời khám phá sách.',
+    suitableFor: 'Sách về tình bạn, gia đình, thầy cô, kỹ năng sống',
+  },
+  {
+    id: 'character_portrait',
+    name: '🌟 Chân Dung Nhân Vật',
+    description: 'Khắc họa nhân vật qua hành động, lựa chọn, phẩm chất và chi tiết đã được xác nhận trong sách.',
+    suitableFor: 'Truyện có nhân vật trung tâm rõ nét, truyện lịch sử và danh nhân',
+  },
+  {
+    id: 'reflective_insight',
+    name: '💡 Suy Ngẫm Và Chiêm Nghiệm',
+    description: 'Từ một chi tiết xác thực mở ra suy ngẫm nhân văn, kết nối câu chuyện với đời sống học sinh mà không lên lớp.',
+    suitableFor: 'Sách giáo dục, hạt giống tâm hồn, lịch sử và văn học',
+  },
+  {
+    id: 'interactive_challenge',
+    name: '❓ Tương Tác Và Thử Thách',
+    description: 'Đan xen câu hỏi mở hoặc thử thách đọc sách dựa trên nội dung thật; khuyến khích học sinh tự tìm câu trả lời.',
+    suitableFor: 'Giờ đọc sách, câu lạc bộ bạn đọc, hoạt động thư viện',
+  },
+  {
+    id: 'adventure_experience',
+    name: '🧭 Phiêu Lưu Và Trải Nghiệm',
+    description: 'Tạo cảm giác đồng hành trong hành trình khám phá tri thức hoặc thế giới tác phẩm, không phóng đại hay bịa sự kiện.',
+    suitableFor: 'Sách khám phá, khoa học, địa lý, lịch sử và phiêu lưu',
 ];
 
 export const NARRATOR_VOICES: { id: NarratorVoice; label: string; desc: string; icon: string }[] = [
