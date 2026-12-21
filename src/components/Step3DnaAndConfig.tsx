@@ -55,6 +55,7 @@ interface Step3Props {
   dna: BookDNA;
   onStartGeneration: (config: GenerationConfig) => void;
   isLoading: boolean;
+  initialIntroStyle: IntroStyleCategory;
 }
 
 export const Step3DnaAndConfig: React.FC<Step3Props> = ({
@@ -62,11 +63,12 @@ export const Step3DnaAndConfig: React.FC<Step3Props> = ({
   dna,
   onStartGeneration,
   isLoading,
+  initialIntroStyle,
 }) => {
   // Primary selection requested by user: Kiểu & Phong cách
   const [introFormat, setIntroFormat] = useState<IntroPresentationFormat>('flag_salute');
-  const [introStyle, setIntroStyle] = useState<IntroStyleCategory>('author_centric');
-  const [introMode, setIntroMode] = useState<'manual' | 'auto'>('manual');
+  const [introStyle, setIntroStyle] = useState<IntroStyleCategory>(initialIntroStyle);
+  const [introMode, setIntroMode] = useState<'manual' | 'auto'>(initialIntroStyle === 'ai_auto_style' ? 'auto' : 'manual');
 
   // Secondary fine-tuning
   const [narratorVoice, setNarratorVoice] = useState<NarratorVoice>('librarian');
