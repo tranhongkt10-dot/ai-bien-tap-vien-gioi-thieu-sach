@@ -694,7 +694,7 @@ TRẢ VỀ KẾT QUẢ DƯỚI ĐỊNH DẠNG JSON TUÂN THỦ ĐÚNG SCHEMA.`;
 YÊU CẦU ĐỌC SÁCH TRỰC TUYẾN VÀ VIẾT BÀI GIỚI THIỆU HOÀN CHỈNH:
 - Tên cuốn sách: "${bookTitle.trim()}"
 - Tác giả: "${authorDisplay}"
-${onlineSourceUrl ? `- Nguồn / Link đọc tham khảo: ${onlineSourceUrl}` : ''}
+${onlineSourceUrl ? `- Link / nguồn tham khảo do người dùng cung cấp: ${onlineSourceUrl} (không mặc định đường dẫn đã được truy cập hoặc nội dung đã được đọc).` : '- Không có đường dẫn nguồn được cung cấp.'}
 ${userNote ? `- Ghi chú thêm: ${userNote}` : ''}
 - Đối tượng học sinh mục tiêu: ${targetGrade}
 - Phong cách người kể chuyện: ${narratorVoice}
@@ -807,6 +807,7 @@ Hãy đọc tác phẩm trực tuyến, trích xuất các chương đọc đặ
                 'characterProfiles',
                 'moralLessons',
                 'discussionQuestions',
+                'onlineReadingSourceNote',
               ],
             },
             reviewResult: {
