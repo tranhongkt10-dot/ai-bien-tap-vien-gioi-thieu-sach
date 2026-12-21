@@ -408,8 +408,18 @@ PHONG CÁCH BIÊN TẬP: 🧭 PHIÊU LƯU VÀ TRẢI NGHIỆM
 - Dẫn dắt bạn đọc như đang chuẩn bị bước vào một hành trình khám phá theo đúng thế giới, chủ đề và dữ kiện của cuốn sách.
 - Tạo cảm giác háo hức bằng các chặng khám phá, câu hỏi và chi tiết xác thực; nhịp văn giàu năng lượng.
 - Không bịa địa điểm, thử thách, hành động hoặc biến sách thông tin thành một chuyến phiêu lưu hư cấu.`;
+    case 'ai_auto_style':
+    case 'ai_auto':
     default:
-      return `TRƯỜNG PHÁI BIÊN TẬP: AI TỰ ĐỘNG TỐI ƯU (Hòa quyện linh hoạt nét mực thước chuẩn mực và sức hút kể chuyện hiện đại).`;
+      return `
+CHẾ ĐỘ AI TỰ ĐỘNG PHÂN TÍCH VÀ CHỌN PHONG CÁCH GIỚI THIỆU PHÙ HỢP NHẤT
+- Trước khi viết, phân tích thể loại, nội dung, DNA cuốn sách, cảm xúc chủ đạo, nhân vật, bối cảnh, chi tiết gợi tò mò và lứa tuổi học sinh.
+- Tự chọn MỘT trường phái chủ đạo phù hợp nhất: truyền thống sư phạm; hiện đại giàu kịch tính; tác giả & tác phẩm; cảm xúc nhân văn; khám phá & bí ẩn; hồn nhiên hài hước.
+- Đồng thời chọn một lối dẫn dắt bổ trợ phù hợp trong các phong cách kể chuyện đã cung cấp (ví dụ: sách tự kể, người bạn bị lãng quên, thư gửi bạn đọc, chân dung nhân vật, kể chuyện giàu hình ảnh, suy ngẫm, tương tác hoặc phiêu lưu).
+- Không mặc định dùng cùng một phong cách cho mọi cuốn sách. Sách kiến thức/lịch sử cần chính xác, mạch lạc; truyện có nhân vật nổi bật có thể ưu tiên chân dung nhân vật; sách giàu cảm xúc ưu tiên chiều sâu nhân văn; nội dung khám phá có thể dùng câu hỏi gợi tò mò; sách vui tươi có thể dùng nét hóm hỉnh phù hợp.
+- Chỉ chọn thủ pháp mà nội dung thực sự cho phép. Không nhân hóa sách/đồ vật, dựng thư từ, giấc mơ, cuộc gặp, bí mật hay chuyến phiêu lưu nếu tư liệu không có căn cứ.
+- Chọn một trục phong cách rõ ràng, triển khai nhất quán từ mở bài đến kết bài; không trộn quá nhiều thủ pháp.
+- Ưu tiên sự phù hợp với học sinh tiểu học, mục tiêu khơi gợi hứng thú đọc và tính trung thực với tác phẩm.`;
   }
 }
 
