@@ -66,6 +66,7 @@ export const Step3DnaAndConfig: React.FC<Step3Props> = ({
   // Primary selection requested by user: Kiểu & Phong cách
   const [introFormat, setIntroFormat] = useState<IntroPresentationFormat>('flag_salute');
   const [introStyle, setIntroStyle] = useState<IntroStyleCategory>('author_centric');
+  const [introMode, setIntroMode] = useState<'manual' | 'auto'>('manual');
 
   // Secondary fine-tuning
   const [narratorVoice, setNarratorVoice] = useState<NarratorVoice>('librarian');
@@ -290,67 +291,59 @@ export const Step3DnaAndConfig: React.FC<Step3Props> = ({
         {/* ========================================================================= */}
         {/* SECTION 2: PHONG CÁCH GIỚI THIỆU (TRƯỜNG PHÁI BIÊN TẬP) */}
         {/* ========================================================================= */}
-        <div className="space-y-3.5">
-          <div className="flex items-center justify-between">
-            <label className="text-xs font-bold text-amber-400 uppercase tracking-wider flex items-center gap-2">
-              <span className="w-5 h-5 rounded-full bg-amber-500/20 text-amber-400 flex items-center justify-center text-[11px]">2</span>
-              CHỌN PHONG CÁCH GIỚI THIỆU (TRƯỜNG PHÁI BIÊN TẬP):
+        <div className="space-y-3.5 rounded-2xl border border-amber-700/40 bg-amber-950/15 p-4">
+          <div className="space-y-1">
+            <label className="text-xs font-bold text-amber-300 uppercase tracking-wider flex items-center gap-2">
+              <span className="w-5 h-5 rounded-full bg-amber-500/20 text-amber-300 flex items-center justify-center text-[11px]">2</span>
+              CHỌN PHONG CÁCH GIỚI THIỆU:
             </label>
-            <span className="text-[11px] text-amber-300/80">
-              Truyền thống, Hiện đại, Tác giả & Tác phẩm, v.v.
-            </span>
+            <p className="text-xs text-stone-400">Bạn quyết định phong cách biên tập, hoặc giao AI phân tích và lựa chọn.</p>
           </div>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
-            {INTRO_STYLES.map((st) => {
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <button type="button" onClick={() => { setIntroMode('manual'); if (introStyle === 'ai_auto_style') setIntroStyle('author_centric'); }} aria-pressed={introMode === 'manual'} className={`rounded-xl border p-4 text-left transition-all ${introMode === 'manual' ? 'border-emerald-400 bg-emerald-950/40 ring-2 ring-emerald-500/30' : 'border-stone-700 bg-stone-950/60 hover:border-emerald-700'}`}>
+              <span className="block text-sm font-bold text-emerald-200">✍️ CÁ NHÂN TỰ CHỌN</span>
+              <span className="mt-1 block text-xs text-stone-300">Hiển thị các trường phái để bạn trực tiếp chọn.</span>
+            </button>
+            <button type="button" onClick={() => { setIntroMode('auto'); setIntroStyle('ai_auto_style'); }} aria-pressed={introMode === 'auto'} className={`rounded-xl border p-4 text-left transition-all ${introMode === 'auto' ? 'border-sky-400 bg-sky-950/40 ring-2 ring-sky-500/30' : 'border-stone-700 bg-stone-950/60 hover:border-sky-700'}`}>
+              <span className="block text-sm font-bold text-sky-200">🤖 AI TỰ ĐỘNG CHỌN</span>
+              <span className="mt-1 block text-xs text-stone-300">AI phân tích cuốn sách và tự chọn trường phái phù hợp.</span>
+            </button>
+          </div>
+          {introMode === 'manual' && <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+            {INTRO_STYLES.filter((st) => st.id !== 'ai_auto_style').map((st) => {
               const isSelected = introStyle === st.id;
               return (
-                <div
+                <button
+                  type="button"
                   key={st.id}
                   onClick={() => setIntroStyle(st.id)}
-                  className={`p-3.5 rounded-xl border cursor-pointer transition-all flex flex-col justify-between group ${
-                    isSelected
-                      ? 'border-amber-500 bg-amber-950/40 shadow-lg ring-2 ring-amber-500/40'
-                      : 'border-stone-800 bg-stone-950/60 hover:bg-stone-800/50 hover:border-stone-700'
-                  }`}
+                  aria-pressed={isSelected}
+                  className={`p-3.5 rounded-xl border text-left transition-all flex flex-col justify-between group ${isSelected ? 'border-amber-500 bg-amber-950/40 shadow-lg ring-2 ring-amber-500/40' : 'border-stone-800 bg-stone-950/60 hover:bg-stone-800/50 hover:border-stone-700'}`}
                 >
                   <div>
                     <div className="flex items-start justify-between gap-2 mb-2">
                       <div className="flex items-center gap-2">
-                        <div className="p-1.5 rounded-lg bg-stone-900 border border-stone-800 group-hover:border-amber-500/30">
-                          {getStyleIcon(st.iconName)}
-                        </div>
-                        <span className="text-sm font-bold text-stone-100 group-hover:text-amber-200 transition-colors">
-                          {st.name}
-                        </span>
+                        <div className="p-1.5 rounded-lg bg-stone-900 border border-stone-800">{getStyleIcon(st.iconName)}</div>
+                        <span className="text-sm font-bold text-stone-100">{st.name}</span>
                       </div>
-                      {isSelected ? (
-                        <div className="w-5 h-5 rounded-full bg-amber-500 text-stone-950 flex items-center justify-center shrink-0">
-                          <Check className="w-3.5 h-3.5 stroke-[3]" />
-                        </div>
-                      ) : (
-                        <div className="w-5 h-5 rounded-full border border-stone-700 shrink-0" />
-                      )}
+                      {isSelected && <Check className="w-5 h-5 text-amber-300 shrink-0" />}
                     </div>
-                    <p className="text-xs text-stone-300 leading-relaxed mb-2">
-                      {st.description}
-                    </p>
+                    <p className="text-xs text-stone-300 leading-relaxed mb-2">{st.description}</p>
                     <div className="bg-stone-900/80 p-2 rounded-lg border border-stone-800/80 text-[11px] text-amber-300/90 leading-snug">
                       <strong className="text-amber-200">Đặc trưng:</strong> {st.coreApproach}
                     </div>
                   </div>
                   <div className="mt-3 pt-2.5 border-t border-stone-800/80 flex items-center justify-between text-[11px]">
-                    <span className="text-stone-400 text-[10px] truncate max-w-[170px]" title={st.suitableFor}>
-                      🎯 {st.suitableFor}
-                    </span>
-                    <span className="text-amber-400 bg-amber-950/50 px-2 py-0.5 rounded border border-amber-900/40 text-[10px] shrink-0">
-                      {st.badge}
-                    </span>
+                    <span className="text-stone-400 text-[10px] truncate max-w-[170px]" title={st.suitableFor}>🎯 {st.suitableFor}</span>
+                    <span className="text-amber-400 bg-amber-950/50 px-2 py-0.5 rounded border border-amber-900/40 text-[10px]">{st.badge}</span>
                   </div>
-                </div>
+                </button>
               );
             })}
-          </div>
+          </div>}
+          <p className="text-[11px] text-emerald-300">
+            {introMode === 'auto' ? 'Đang bật: AI tự động chọn trường phái biên tập.' : `Đang bật: Cá nhân tự chọn — ${INTRO_STYLES.find((st) => st.id === introStyle)?.name || 'Chưa chọn'}`}
+          </p>
         </div>
 
         {/* ========================================================================= */}
