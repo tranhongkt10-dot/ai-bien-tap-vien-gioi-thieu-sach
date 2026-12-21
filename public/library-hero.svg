@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 480" role="img" aria-label="Minh họa 3D thư viện thiếu nhi với sách, giá sách và bạn nhỏ">
+<defs>
+ <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#eaf4ff"/><stop offset="1" stop-color="#b9dcff"/></linearGradient>
+ <linearGradient id="shelf" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#f4b96b"/><stop offset="1" stop-color="#bd7540"/></linearGradient>
+ <linearGradient id="blue" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#62b7f2"/><stop offset="1" stop-color="#2466b4"/></linearGradient>
+ <linearGradient id="red" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ff9c8d"/><stop offset="1" stop-color="#dc5362"/></linearGradient>
+ <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ffe18a"/><stop offset="1" stop-color="#eaa63e"/></linearGradient>
+ <filter id="shadow" x="-30%" y="-30%" width="160%" height="170%"><feDropShadow dx="0" dy="10" stdDeviation="9" flood-color="#23517c" flood-opacity=".22"/></filter>
+</defs>
+<ellipse cx="365" cy="423" rx="285" ry="30" fill="#76a9d4" opacity=".28"/>
+<circle cx="570" cy="92" r="56" fill="#fff" opacity=".38"/><circle cx="116" cy="100" r="34" fill="#fff" opacity=".5"/>
+<g fill="#fff4b7"><path d="M106 46l8 18 19 2-14 13 4 19-17-10-17 10 4-19-14-13 19-2z"/><path d="M620 178l6 13 14 2-10 10 2 14-12-7-13 7 3-14-10-10 14-2z"/></g>
+<!-- bookshelf -->
+<g filter="url(#shadow)"><rect x="370" y="72" width="250" height="270" rx="20" fill="url(#shelf)"/><rect x="388" y="91" width="214" height="231" rx="10" fill="#f7d39c"/><path d="M388 166h214M388 245h214" stroke="#a96135" stroke-width="12" stroke-linecap="round"/>
+<g><rect x="403" y="110" width="30" height="49" rx="5" fill="#2e75bd"/><rect x="438" y="101" width="27" height="58" rx="5" fill="#e85d67"/><rect x="470" y="117" width="31" height="42" rx="5" fill="#f2c34e"/><rect x="506" y="106" width="27" height="53" rx="5" fill="#54a78c"/><rect x="538" y="114" width="47" height="45" rx="5" fill="#5b88cf"/>
+<rect x="404" y="181" width="36" height="58" rx="5" fill="#f1a84d"/><rect x="445" y="190" width="29" height="49" rx="5" fill="#3979bd"/><rect x="479" y="178" width="34" height="61" rx="5" fill="#e76d76"/><rect x="518" y="187" width="27" height="52" rx="5" fill="#61a88d"/><rect x="550" y="180" width="35" height="59" rx="5" fill="#e7c45e"/>
+<rect x="403" y="260" width="28" height="52" rx="5" fill="#4b8fc8"/><rect x="436" y="253" width="39" height="59" rx="5" fill="#e76b72"/><rect x="480" y="264" width="28" height="48" rx="5" fill="#e9b84f"/><rect x="513" y="254" width="34" height="58" rx="5" fill="#5ca58b"/><rect x="552" y="260" width="34" height="52" rx="5" fill="#5886c5"/></g></g>
+<!-- child mascot -->
+<g filter="url(#shadow)"><path d="M190 342q8-86 83-86t84 86v55H190z" fill="#3c8bd0"/><path d="M211 341q9-57 62-57t62 57v53H211z" fill="#fff"/><path d="M246 292q-21 15-21 43v49h-28v-57q4-49 48-62z" fill="#f4c35d"/>
+<circle cx="273" cy="198" r="70" fill="#f3bd91"/><path d="M205 193q-4-80 72-81 65 3 67 72-27-26-54-30-40 26-85 17z" fill="#493b39"/><path d="M208 189q-9 42 8 66l15-22-4-36zM330 183q14 37-4 66l-16-20 6-37z" fill="#493b39"/>
+<ellipse cx="248" cy="203" rx="7" ry="10" fill="#34455a"/><ellipse cx="296" cy="203" rx="7" ry="10" fill="#34455a"/><path d="M258 231q15 13 30 0" fill="none" stroke="#b85e59" stroke-width="5" stroke-linecap="round"/><path d="M253 253q20 14 40 0" fill="#e98b7b"/>
+<path d="M244 280q29 22 58 0" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round"/>
+<path d="M204 327q-32 7-43 39l-25-14q8-43 52-56" fill="#f3bd91"/><path d="M340 327q29 7 40 39l25-14q-8-43-52-56" fill="#f3bd91"/>
+<rect x="239" y="330" width="69" height="54" rx="8" fill="#f2c24d" transform="rotate(-7 239 330)"/><path d="M273 329v52" stroke="#fff3c8" stroke-width="4"/></g>
+<!-- foreground books -->
+<g filter="url(#shadow)"><path d="M80 373q54-31 109 0v48q-55-31-109 0z" fill="#397ec1"/><path d="M189 373q54-31 109 0v48q-55-31-109 0z" fill="#6fb1e5"/><path d="M80 373q54-31 109 0v48q-55-31-109 0z" fill="none" stroke="#e9f5ff" stroke-width="3"/><path d="M189 373q54-31 109 0v48q-55-31-109 0z" fill="none" stroke="#e9f5ff" stroke-width="3"/>
+<rect x="497" y="355" width="122" height="30" rx="8" fill="#e65f6b" transform="rotate(-9 497 355)"/><rect x="505" y="325" width="112" height="29" rx="8" fill="#f4c451" transform="rotate(8 505 325)"/></g>
+</svg>
