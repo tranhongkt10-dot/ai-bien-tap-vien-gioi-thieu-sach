@@ -372,6 +372,42 @@ TRƯỜNG PHÁI BIÊN TẬP: 🔍 PHONG CÁCH KHÁM PHÁ & BÍ ẨN (THÁCH Đ�
 TRƯỜNG PHÁI BIÊN TẬP: 🎈 PHONG CÁCH HỒN NHIÊN & TINH NGHỊCH (DÍ DỎM, GÓC NHÌN HỌC TRÒ)
 - Đứng ở góc nhìn vui vẻ, hài hước, ngộ nghĩnh của chính các bạn nhỏ tuổi cắp sách đến trường.
 - Sử dụng các liên tưởng dí dỏm, tiếng cười trong trẻo, mang lại không khí thoải mái, thích thú ngay từ giây đầu tiên.`;
+    case 'vivid_storytelling':
+      return `
+PHONG CÁCH BIÊN TẬP: 🎨 KỂ CHUYỆN GIÀU HÌNH ẢNH
+- Chọn 1–2 chi tiết hình ảnh hoặc khoảnh khắc CÓ TRONG TƯ LIỆU làm sợi chỉ dẫn dắt.
+- Dùng ngôn ngữ giàu sức gợi, nhịp kể linh hoạt, chuyển đoạn mềm mại; không biến ẩn dụ thành sự kiện thật.
+- Không tự dựng cảnh, lời thoại hoặc hành động không có căn cứ trong sách.`;
+    case 'letter_to_readers':
+      return `
+PHONG CÁCH BIÊN TẬP: ✉️ LÁ THƯ GỬI BẠN ĐỌC
+- Viết theo hình thức một lá thư thân tình gửi các em học sinh; giọng gần gũi, chân thành, có lời mở và lời kết tự nhiên.
+- Nội dung vẫn phải giới thiệu rõ cuốn sách, tác giả và điểm hấp dẫn có căn cứ; tránh biến thư thành lời tâm sự chung chung.
+- Không giả danh tác giả hoặc nhân vật; người viết thư là người giới thiệu sách.`;
+    case 'character_portrait':
+      return `
+PHONG CÁCH BIÊN TẬP: 🌟 CHÂN DUNG NHÂN VẬT
+- Lấy nhân vật trung tâm làm trục chính; khắc họa qua hành động, lựa chọn, phẩm chất và chi tiết được nguồn xác nhận.
+- Giới thiệu vừa đủ bối cảnh và mạch truyện để bạn đọc hiểu nhân vật; không kể hết kết thúc.
+- Không suy diễn tâm lý, thêm lời thoại hoặc gán phẩm chất khi tư liệu không chứng minh.`;
+    case 'reflective_insight':
+      return `
+PHONG CÁCH BIÊN TẬP: 💡 SUY NGẪM VÀ CHIÊM NGHIỆM
+- Bắt đầu từ một chi tiết hoặc vấn đề thật trong sách, sau đó mở rộng thành suy ngẫm nhân văn.
+- Kết nối thông điệp với trải nghiệm gần gũi của học sinh bằng câu hỏi gợi mở, không giáo điều.
+- Phân biệt rõ điều tác phẩm thể hiện với phần liên hệ/nhận xét của người giới thiệu.`;
+    case 'interactive_challenge':
+      return `
+PHONG CÁCH BIÊN TẬP: ❓ TƯƠNG TÁC VÀ THỬ THÁCH
+- Tổ chức bài giới thiệu như lời mời cùng khám phá: có 2–3 câu hỏi mở hoặc một thử thách đọc sách ngắn.
+- Câu hỏi phải dựa trên nội dung hoặc chủ đề có thật; không tiết lộ đáp án nếu đó là điểm khám phá trong sách.
+- Không biến toàn bài thành danh sách câu hỏi; vẫn cần mạch giới thiệu rõ ràng và lời mời tìm đọc.`;
+    case 'adventure_experience':
+      return `
+PHONG CÁCH BIÊN TẬP: 🧭 PHIÊU LƯU VÀ TRẢI NGHIỆM
+- Dẫn dắt bạn đọc như đang chuẩn bị bước vào một hành trình khám phá theo đúng thế giới, chủ đề và dữ kiện của cuốn sách.
+- Tạo cảm giác háo hức bằng các chặng khám phá, câu hỏi và chi tiết xác thực; nhịp văn giàu năng lượng.
+- Không bịa địa điểm, thử thách, hành động hoặc biến sách thông tin thành một chuyến phiêu lưu hư cấu.`;
     default:
       return `TRƯỜNG PHÁI BIÊN TẬP: AI TỰ ĐỘNG TỐI ƯU (Hòa quyện linh hoạt nét mực thước chuẩn mực và sức hút kể chuyện hiện đại).`;
   }
