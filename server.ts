@@ -423,6 +423,34 @@ CHẾ ĐỘ AI TỰ ĐỘNG PHÂN TÍCH VÀ CHỌN PHONG CÁCH GIỚI THIỆU PH
   }
 }
 
+
+function getNarrativeStyleInstructions(style?: string): string {
+  const instructions: Record<string, string> = {
+    book_self_narrative: 'CUỐN SÁCH TỰ KỂ: Dùng ngôi thứ nhất như thủ pháp nhân hóa; không tự tạo sự kiện, ký ức hay lời thoại được cho là trích từ sách.',
+    forgotten_friend: 'NGƯỜI BẠN BỊ LÃNG QUÊN: Dẫn dắt bằng hình ảnh một cuốn sách đang chờ được khám phá; không khẳng định sách thực sự bị bỏ quên hoặc bịa hoàn cảnh thư viện.',
+    librarian_dream: 'GIẤC MƠ CỦA CÔ THỦ THƯ: Dùng khung kể giấc mơ như thủ pháp tưởng tượng; không gán giấc mơ có thật cho người thật, không thêm tình tiết vào nguyên tác.',
+    letter_from_book: 'BỨC THƯ TỪ CUỐN SÁCH: Trình bày như thư từ thế giới trang sách; không giả làm thư thật của tác giả hay nhân vật.',
+    unexpected_library_meeting: 'CUỘC GẶP BẤT NGỜ Ở THƯ VIỆN: Mở bằng cuộc gặp mang tính dẫn chuyện rồi kết nối với chi tiết xác thực; không dựng sự kiện có thật tại thư viện.',
+    afternoon_at_library: 'MỘT BUỔI CHIỀU Ở THƯ VIỆN: Dùng không khí thư viện làm khung dẫn nhập; không gán cảnh đó cho nguyên tác nếu sách không có.',
+    talking_bookshelf: 'CHIẾC GIÁ SÁCH BIẾT NÓI: Nhân hóa giá sách như người dẫn đường; mọi thông tin về tác phẩm phải chính xác.',
+    call_from_pages: 'TIẾNG GỌI TỪ TRANG SÁCH: Dùng hình ảnh gợi mở có căn cứ từ chủ đề và chi tiết sách; không bịa âm thanh hoặc biến ẩn dụ thành sự kiện.',
+    secret_door: 'CÁNH CỬA BÍ MẬT: Xem cuốn sách như cánh cửa mở ra thế giới tri thức; không tự thêm yếu tố kỳ ảo vào cốt truyện.',
+    train_through_pages: 'CHUYẾN TÀU ĐI QUA TRANG SÁCH: Dùng chuyến tàu làm ẩn dụ hành trình đọc; các chặng khám phá phải tương ứng nội dung thật.',
+    object_speaks: 'MỘT ĐỒ VẬT TRONG SÁCH LÊN TIẾNG: Chỉ chọn đồ vật thực sự xuất hiện; lời nhân hóa là thủ pháp giới thiệu, không phải lời thoại nguyên tác.',
+    librarian_memory: 'KỶ NIỆM CỦA CÔ THỦ THƯ: Không bịa kỷ niệm cá nhân hoặc học sinh có thật; tình huống minh họa phải thể hiện rõ tính giả định.',
+    unanswered_question: 'CÂU HỎI MỞ ĐẦU TÒ MÒ: Câu hỏi phải xuất phát từ mâu thuẫn, chủ đề hoặc dữ kiện đã xác nhận.',
+    memorable_moment: 'KHOẢNH KHẮC ĐÁNG NHỚ: Bắt đầu bằng khoảnh khắc tiêu biểu được nguồn cung cấp; không dựng cảnh, lời thoại hoặc tiết lộ kết thúc.',
+    vivid_storytelling: 'KỂ CHUYỆN GIÀU HÌNH ẢNH: Dẫn dắt bằng chi tiết xác thực, ngôn ngữ gợi hình; không thêm tình tiết.',
+    letter_to_readers: 'LÁ THƯ GỬI BẠN ĐỌC: Viết như thư thân tình của người giới thiệu gửi học sinh; không giả danh tác giả/nhân vật.',
+    character_portrait: 'CHÂN DUNG NHÂN VẬT: Lấy nhân vật trung tâm làm trục, khắc họa qua hành động và lựa chọn đã xác nhận; không suy diễn tâm lý.',
+    reflective_insight: 'SUY NGẪM VÀ CHIÊM NGHIỆM: Từ chi tiết thật mở ra suy ngẫm nhân văn, liên hệ đời sống học sinh nhẹ nhàng.',
+    interactive_challenge: 'TƯƠNG TÁC VÀ THỬ THÁCH: Đan xen 2–3 câu hỏi mở hoặc thử thách ngắn dựa trên nội dung thật; vẫn giữ mạch giới thiệu.',
+    adventure_experience: 'PHIÊU LƯU VÀ TRẢI NGHIỆM: Dẫn dắt như hành trình khám phá chủ đề sách; dữ kiện phải có căn cứ, không phóng đại.'
+  };
+  if (!style || style === 'ai_auto') return 'CHẾ ĐỘ AI TỰ ĐỘNG: Phân tích DNA, thể loại, chủ đề và lứa tuổi để tự chọn một lối dẫn dắt phù hợp; không lặp máy móc và tuyệt đối không bịa tình tiết.';
+  return instructions[style] || 'LỐI DẪN DẮT: Triển khai tự nhiên, phù hợp nội dung sách và dữ kiện đã xác minh.';
+}
+
 // ----------------------------------------------------
 // ROUTE 2: /api/generate-introduction
 // Generates Continuous Prose Book Introduction & Evaluates via 5 Virtual Editors
@@ -460,6 +488,9 @@ THƯ VIỆN ${schoolName.toUpperCase()} (${fullLibrarian.toUpperCase()})
 ${formatInstruction}
 
 ${styleInstruction}
+
+LỐI VIẾT / THỦ PHÁP DẪN DẮT ĐƯỢC CHỌN:
+${getNarrativeStyleInstructions(config?.narrativeStyle)}
 
 3. NGUYÊN TẮC VÀNG: TRUNG THỰC VỚI NGUỒN (FACT LOCK):
 - CHỈ SỬ DỤNG thông tin từ nguồn được cung cấp.
