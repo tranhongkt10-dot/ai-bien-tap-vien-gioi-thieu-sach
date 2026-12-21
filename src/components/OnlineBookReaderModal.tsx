@@ -526,14 +526,14 @@ export const OnlineBookReaderModal: React.FC<OnlineBookReaderModalProps> = ({
                       className={`px-3 py-1.5 rounded-xl text-xs font-semibold flex items-center gap-1 transition cursor-pointer border ${currentThemeStyle.border} ${currentThemeStyle.highlight} disabled:opacity-40`}
                     >
                       <ChevronLeft className="w-4 h-4" />
-                      <span>Chương trước</span>
+                      <span>Phần trước</span>
                     </button>
                     <button
                       disabled={selectedChapterIdx === chapters.length - 1}
                       onClick={() => setSelectedChapterIdx((prev) => Math.min(chapters.length - 1, prev + 1))}
                       className="px-3 py-1.5 rounded-xl text-xs font-semibold flex items-center gap-1 transition cursor-pointer bg-amber-600 hover:bg-amber-500 text-white shadow-xs disabled:opacity-40"
                     >
-                      <span>Chương tiếp</span>
+                      <span>Phần tiếp</span>
                       <ChevronRight className="w-4 h-4" />
                     </button>
                   </div>
