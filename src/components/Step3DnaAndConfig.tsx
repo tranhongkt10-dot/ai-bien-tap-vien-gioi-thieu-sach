@@ -353,7 +353,58 @@ export const Step3DnaAndConfig: React.FC<Step3Props> = ({
         </div>
 
         {/* ========================================================================= */}
-        {/* SECTION 3: NGƯỜI KỂ CHUYỆN & LỨA TUỔI HỌC SINH */}
+        {/* SECTION 3: CHỌN LỐI VIẾT GIỚI THIỆU SÁCH */}
+        {/* ========================================================================= */}
+        <div className="space-y-3.5 rounded-2xl border border-amber-700/40 bg-amber-950/15 p-4">
+          <div className="space-y-1">
+            <label className="text-xs font-bold text-amber-300 uppercase tracking-wider flex items-center gap-2">
+              <span className="w-5 h-5 rounded-full bg-amber-500/20 text-amber-300 flex items-center justify-center text-[11px]">3</span>
+              CHỌN LỐI VIẾT / PHONG CÁCH GTS MÀ BẠN MUỐN:
+            </label>
+            <p className="text-xs text-stone-400">
+              Chọn một cách triển khai nội dung cụ thể. AI sẽ viết theo lựa chọn này, kết hợp với kiểu trình bày ở trên.
+            </p>
+          </div>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+            {NARRATIVE_STYLES.filter((s) =>
+              ['ai_auto', 'vivid_storytelling', 'letter_to_readers', 'character_portrait', 'reflective_insight', 'interactive_challenge', 'adventure_experience'].includes(s.id)
+            ).map((s) => {
+              const isSelected = narrativeStyle === s.id;
+              return (
+                <button
+                  type="button"
+                  key={s.id}
+                  onClick={() => setNarrativeStyle(s.id)}
+                  aria-pressed={isSelected}
+                  className={`text-left p-3.5 rounded-xl border transition-all flex flex-col justify-between min-h-[150px] ${
+                    isSelected
+                      ? 'border-amber-400 bg-amber-950/60 shadow-lg ring-2 ring-amber-500/40'
+                      : 'border-stone-700 bg-stone-950/70 hover:border-amber-600/70 hover:bg-stone-900'
+                  }`}
+                >
+                  <div>
+                    <div className="flex items-start justify-between gap-2 mb-2">
+                      <span className="text-sm font-bold text-amber-100">{s.name}</span>
+                      {isSelected && <Check className="w-5 h-5 text-amber-300 shrink-0" />}
+                    </div>
+                    <p className="text-xs text-stone-300 leading-relaxed">{s.description}</p>
+                  </div>
+                  {s.suitableFor && (
+                    <span className="mt-3 pt-2 border-t border-stone-700/70 text-[10px] text-amber-300/90">
+                      Phù hợp: {s.suitableFor}
+                    </span>
+                  )}
+                </button>
+              );
+            })}
+          </div>
+          <p className="text-[11px] text-emerald-300">
+            Đã chọn: {NARRATIVE_STYLES.find((s) => s.id === narrativeStyle)?.name || 'AI Tự Chọn Tối Ưu'}
+          </p>
+        </div>
+
+        {/* ========================================================================= */}
+        {/* SECTION 4: NGƯỜI KỂ CHUYỆN & LỨA TUỔI HỌC SINH */}
         {/* ========================================================================= */}
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 pt-2 border-t border-stone-800">
           {/* Narrator Voice */}
@@ -444,7 +495,9 @@ export const Step3DnaAndConfig: React.FC<Step3Props> = ({
 
           {showAdvancedHooks && (
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 max-h-72 overflow-y-auto pr-1 p-2 bg-stone-950/40 rounded-xl border border-stone-800/80">
-              {NARRATIVE_STYLES.map((s) => {
+              {NARRATIVE_STYLES.filter((s) =>
+                !['ai_auto', 'vivid_storytelling', 'letter_to_readers', 'character_portrait', 'reflective_insight', 'interactive_challenge', 'adventure_experience'].includes(s.id)
+              ).map((s) => {
                 const isSelected = narrativeStyle === s.id;
                 return (
                   <div
