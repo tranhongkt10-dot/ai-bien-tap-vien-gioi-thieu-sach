@@ -71,7 +71,7 @@ export default function App() {
       introStyle: 'author_centric',
       narratorVoice: 'librarian',
       targetGrade: 'grade_3',
-      narrativeStyle: 'ai_auto',
+      narrativeStyle: 'book_self_narrative',
       librarySettings: currentSaved,
     });
     setCurrentStep(4);
