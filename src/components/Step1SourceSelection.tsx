@@ -24,11 +24,14 @@ import {
 } from 'lucide-react';
 import { SAMPLE_BOOKS, SAMPLE_BOOK_CATEGORIES } from '../data/sampleBooks';
 import { CURATED_ONLINE_BOOKS, CuratedOnlineBook } from '../data/curatedOnlineBooks';
-import { BookMetadata, BookDNA, SampleBook, OnlineBookData, BookReviewResult } from '../types';
+import { BookMetadata, BookDNA, SampleBook, OnlineBookData, BookReviewResult, IntroStyleCategory } from '../types';
 import { getSavedLibrarySettings } from '../utils/librarySettings';
+import { INTRO_STYLES } from '../data/narrativeStyles';
 
 interface Step1Props {
   onAnalysisComplete: (metadata: BookMetadata, dna: BookDNA, onlineBook?: OnlineBookData) => void;
+  selectedIntroStyle: IntroStyleCategory;
+  onIntroStyleChange: (style: IntroStyleCategory) => void;
   onFullOnlineComplete?: (
     metadata: BookMetadata,
     dna: BookDNA,
@@ -43,6 +46,8 @@ interface Step1Props {
 
 export const Step1SourceSelection: React.FC<Step1Props> = ({
   onAnalysisComplete,
+  selectedIntroStyle,
+  onIntroStyleChange,
   onFullOnlineComplete,
   onOpenOnlineReader,
   isLoading,
@@ -194,7 +199,7 @@ export const Step1SourceSelection: React.FC<Step1Props> = ({
 
   const handleAnalyze = async () => {
     if (activeTab === 'online') {
-      return handleOnlineAnalyze('full');
+      return handleOnlineAnalyze('step2');
     }
 
     setError(null);
@@ -497,6 +502,26 @@ export const Step1SourceSelection: React.FC<Step1Props> = ({
               </div>
             )}
 
+            {/* STYLE PICKER: choose before book analysis */}
+            <div className="rounded-2xl border-2 border-amber-500/50 bg-amber-950/30 p-5 space-y-4">
+              <div>
+                <h3 className="text-sm sm:text-base font-black text-amber-200 uppercase tracking-wide">BƯỚC TIẾP THEO: CHỌN PHONG CÁCH GIỚI THIỆU SÁCH</h3>
+                <p className="text-xs text-stone-300 mt-1">Chọn phong cách ngay sau khi chọn sách. Hệ thống sẽ ghi nhớ lựa chọn này và dùng khi phân tích, biên tập bài giới thiệu.</p>
+              </div>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <button type="button" onClick={() => onIntroStyleChange(selectedIntroStyle === 'ai_auto_style' ? 'author_centric' : selectedIntroStyle)} aria-pressed={selectedIntroStyle !== 'ai_auto_style'} className={`rounded-xl border p-4 text-left transition-all ${selectedIntroStyle !== 'ai_auto_style' ? 'border-emerald-400 bg-emerald-950/50 ring-2 ring-emerald-500/30' : 'border-stone-700 bg-stone-950/60'}`}>
+                  <span className="block text-sm font-bold text-emerald-200">✍️ CÁ NHÂN TỰ CHỌN</span><span className="block text-xs text-stone-300 mt-1">Cô chủ động chọn trường phái biên tập.</span>
+                </button>
+                <button type="button" onClick={() => onIntroStyleChange('ai_auto_style')} aria-pressed={selectedIntroStyle === 'ai_auto_style'} className={`rounded-xl border p-4 text-left transition-all ${selectedIntroStyle === 'ai_auto_style' ? 'border-sky-400 bg-sky-950/50 ring-2 ring-sky-500/30' : 'border-stone-700 bg-stone-950/60'}`}>
+                  <span className="block text-sm font-bold text-sky-200">🤖 AI TỰ ĐỘNG CHỌN</span><span className="block text-xs text-stone-300 mt-1">AI phân tích nội dung sách rồi chọn phong cách phù hợp.</span>
+                </button>
+              </div>
+              {selectedIntroStyle !== 'ai_auto_style' && <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2">
+                {INTRO_STYLES.filter((style) => style.id !== 'ai_auto_style').map((style) => <button key={style.id} type="button" onClick={() => onIntroStyleChange(style.id)} aria-pressed={selectedIntroStyle === style.id} className={`rounded-lg border p-3 text-left text-xs transition-all ${selectedIntroStyle === style.id ? 'border-amber-400 bg-amber-900/50 text-amber-100' : 'border-stone-700 bg-stone-950/60 text-stone-300 hover:border-amber-700'}`}><span className="font-bold block">{style.name}</span><span className="block mt-1 opacity-80">{style.description}</span></button>)}
+              </div>}
+              <p className="text-xs font-semibold text-amber-300">Đã chọn: {INTRO_STYLES.find((style) => style.id === selectedIntroStyle)?.name || 'Chưa chọn'}</p>
+            </div>
+
             {/* 3 Action Buttons for Online Mode */}
             <div className="pt-2 flex flex-wrap items-center justify-end gap-3 border-t border-stone-800">
               {/* Action 1: Open Online Reader directly */}
@@ -521,10 +546,10 @@ export const Step1SourceSelection: React.FC<Step1Props> = ({
                 <span>Phân Tích Thông Tin & Rà Soát Siêu Dữ Liệu (Qua Bước 2)</span>
               </button>
 
-              {/* Action 3: Complete Review immediately (Recommended) */}
+              {/* Action 3: Analyze only after the user has selected an editorial style */}
               <button
                 type="button"
-                onClick={() => handleOnlineAnalyze('full')}
+                onClick={() => handleOnlineAnalyze('step2')}
                 disabled={isLoading}
                 className="px-6 py-3 rounded-xl bg-gradient-to-r from-amber-600 via-amber-500 to-amber-700 hover:from-amber-500 hover:to-amber-600 text-white font-bold text-xs sm:text-sm flex items-center gap-2 shadow-lg shadow-amber-950/50 transition cursor-pointer disabled:opacity-50"
               >
@@ -536,7 +561,7 @@ export const Step1SourceSelection: React.FC<Step1Props> = ({
                 ) : (
                   <>
                     <Sparkles className="w-4 h-4 text-amber-200" />
-                    <span>🚀 Phân Tích Sách & Viết Bài Hoàn Chỉnh</span>
+                    <span>🚀 Tiếp Tục: Phân Tích & Xác Nhận Sách Viết Bài Hoàn Chỉnh</span>
                   </>
                 )}
               </button>
@@ -830,6 +855,26 @@ export const Step1SourceSelection: React.FC<Step1Props> = ({
             </div>
           </div>
         )}
+
+            {/* STYLE PICKER: choose before book analysis */}
+            <div className="rounded-2xl border-2 border-amber-500/50 bg-amber-950/30 p-5 space-y-4">
+              <div>
+                <h3 className="text-sm sm:text-base font-black text-amber-200 uppercase tracking-wide">BƯỚC TIẾP THEO: CHỌN PHONG CÁCH GIỚI THIỆU SÁCH</h3>
+                <p className="text-xs text-stone-300 mt-1">Chọn phong cách ngay sau khi chọn sách. Hệ thống sẽ ghi nhớ lựa chọn này và dùng khi phân tích, biên tập bài giới thiệu.</p>
+              </div>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <button type="button" onClick={() => onIntroStyleChange(selectedIntroStyle === 'ai_auto_style' ? 'author_centric' : selectedIntroStyle)} aria-pressed={selectedIntroStyle !== 'ai_auto_style'} className={`rounded-xl border p-4 text-left transition-all ${selectedIntroStyle !== 'ai_auto_style' ? 'border-emerald-400 bg-emerald-950/50 ring-2 ring-emerald-500/30' : 'border-stone-700 bg-stone-950/60'}`}>
+                  <span className="block text-sm font-bold text-emerald-200">✍️ CÁ NHÂN TỰ CHỌN</span><span className="block text-xs text-stone-300 mt-1">Cô chủ động chọn trường phái biên tập.</span>
+                </button>
+                <button type="button" onClick={() => onIntroStyleChange('ai_auto_style')} aria-pressed={selectedIntroStyle === 'ai_auto_style'} className={`rounded-xl border p-4 text-left transition-all ${selectedIntroStyle === 'ai_auto_style' ? 'border-sky-400 bg-sky-950/50 ring-2 ring-sky-500/30' : 'border-stone-700 bg-stone-950/60'}`}>
+                  <span className="block text-sm font-bold text-sky-200">🤖 AI TỰ ĐỘNG CHỌN</span><span className="block text-xs text-stone-300 mt-1">AI phân tích nội dung sách rồi chọn phong cách phù hợp.</span>
+                </button>
+              </div>
+              {selectedIntroStyle !== 'ai_auto_style' && <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2">
+                {INTRO_STYLES.filter((style) => style.id !== 'ai_auto_style').map((style) => <button key={style.id} type="button" onClick={() => onIntroStyleChange(style.id)} aria-pressed={selectedIntroStyle === style.id} className={`rounded-lg border p-3 text-left text-xs transition-all ${selectedIntroStyle === style.id ? 'border-amber-400 bg-amber-900/50 text-amber-100' : 'border-stone-700 bg-stone-950/60 text-stone-300 hover:border-amber-700'}`}><span className="font-bold block">{style.name}</span><span className="block mt-1 opacity-80">{style.description}</span></button>)}
+              </div>}
+              <p className="text-xs font-semibold text-amber-300">Đã chọn: {INTRO_STYLES.find((style) => style.id === selectedIntroStyle)?.name || 'Chưa chọn'}</p>
+            </div>
 
         {/* Action Button for Non-Online tabs */}
         {activeTab !== 'online' && (
