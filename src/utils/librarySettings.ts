@@ -136,33 +136,36 @@ export function syncArticleContentWithSettings(
     }
   }
 
-  // 2. Librarian Name Replacements across all presets
+  // 2. Replace librarian names in one pass, longest names first.
+  // This prevents short aliases (e.g. "Thủy Hồng") from being replaced
+  // again inside the full name ("Trần Nữ Thủy Hồng").
   const allLibrariansToReplace = [
     'Nguyễn Thị Ánh Hồng',
-    'Ánh Hồng',
     'Trần Nữ Thủy Hồng',
-    'Thủy Hồng',
     'Nguyễn Thị Ngọc Ánh',
-    'Ngọc Ánh',
     'Lưu Thị Trang',
-    'Thị Trang',
     'Phan Thị Nga',
+    'Ánh Hồng',
+    'Thủy Hồng',
+    'Ngọc Ánh',
+    'Thị Trang',
     ...PRESET_LIBRARIANS,
     ...(originalSettings?.librarianName ? [originalSettings.librarianName] : []),
   ];
 
-  for (const libName of allLibrariansToReplace) {
-    if (libName && libName.trim().toLowerCase() !== targetLibrarianName.toLowerCase()) {
-      const trimmed = libName.trim();
-      const escaped = trimmed.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-      
-      // Upper case NVTV
-      updated = updated.replace(new RegExp(`NVTV\\s*:\\s*${escaped}`, 'gi'), `${targetLibrarianTitle}: ${targetLibrarianName}`);
-      updated = updated.replace(new RegExp(`NVTV\\s+${escaped}`, 'gi'), `${targetLibrarianTitle} ${targetLibrarianName}`);
-      updated = updated.replace(new RegExp(`(cô|thầy)\\s+${escaped}`, 'gi'), `${targetTitleLower} ${targetLibrarianName}`);
-      updated = updated.replace(new RegExp(escaped, 'gi'), targetLibrarianName);
-    }
+  const uniqueNames = [...new Set(allLibrariansToReplace.map((name) => name.trim()).filter(Boolean))]
+    .sort((a, b) => b.length - a.length);
+  const escapedNames = uniqueNames.map((name) => name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'));
+  if (escapedNames.length) {
+    const namePattern = new RegExp(
+      `(^|[^\\p{L}\\p{N}_])(?:${escapedNames.join('|')})(?=$|[^\\p{L}\\p{N}_])`,
+      'giu'
+    );
+    updated = updated.replace(namePattern, (_match, prefix: string) => prefix + targetLibrarianName);
   }
+
+  // Keep the configured role label consistent without touching the person's name.
+  updated = updated.replace(/\\bNVTV(?=\\s*:)/gi, targetLibrarianTitle);
 
   return updated;
 }
