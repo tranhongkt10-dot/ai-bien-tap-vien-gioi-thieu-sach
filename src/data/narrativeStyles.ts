@@ -230,7 +230,6 @@ export const NARRATIVE_STYLES: NarrativeStyleInfo[] = [
     description: 'Dựng ngay một khung cảnh đắt giá nhất của tác phẩm ngay từ câu mở đầu.',
     suitableFor: 'Truyện ngắn, kịch bản, văn học cao trào',
   },
-  },
   {
     id: 'vivid_storytelling',
     name: '🎨 Kể Chuyện Giàu Hình Ảnh',
@@ -266,6 +265,7 @@ export const NARRATIVE_STYLES: NarrativeStyleInfo[] = [
     name: '🧭 Phiêu Lưu Và Trải Nghiệm',
     description: 'Tạo cảm giác đồng hành trong hành trình khám phá tri thức hoặc thế giới tác phẩm, không phóng đại hay bịa sự kiện.',
     suitableFor: 'Sách khám phá, khoa học, địa lý, lịch sử và phiêu lưu',
+  },
 ];
 
 export const NARRATOR_VOICES: { id: NarratorVoice; label: string; desc: string; icon: string }[] = [
