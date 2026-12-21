@@ -12,6 +12,7 @@ import {
   BookReviewResult,
   OnlineBookData,
   SchoolLibrarySettings,
+  IntroStyleCategory,
 } from './types';
 import { getSavedLibrarySettings, subscribeLibrarySettings } from './utils/librarySettings';
 import { Sparkles, Loader2, BookOpen, AlertCircle } from 'lucide-react';
@@ -21,6 +22,7 @@ export default function App() {
   const [metadata, setMetadata] = useState<BookMetadata | null>(null);
   const [dna, setDna] = useState<BookDNA | null>(null);
   const [config, setConfig] = useState<GenerationConfig | null>(null);
+  const [selectedIntroStyle, setSelectedIntroStyle] = useState<IntroStyleCategory>('author_centric');
   const [reviewResult, setReviewResult] = useState<BookReviewResult | null>(null);
 
   // Online Book Reader State
@@ -207,6 +209,7 @@ export default function App() {
     setMetadata(null);
     setDna(null);
     setConfig(null);
+    setSelectedIntroStyle('author_centric');
     setReviewResult(null);
     setOnlineBook(null);
     setError(null);
@@ -264,6 +267,8 @@ export default function App() {
         {currentStep === 1 && (
           <Step1SourceSelection
             onAnalysisComplete={handleAnalysisComplete}
+            selectedIntroStyle={selectedIntroStyle}
+            onIntroStyleChange={setSelectedIntroStyle}
             onFullOnlineComplete={handleFullOnlineComplete}
             onOpenOnlineReader={handleOpenOnlineReader}
             isLoading={isLoading}
@@ -289,6 +294,7 @@ export default function App() {
             dna={dna}
             onStartGeneration={handleStartGeneration}
             isLoading={isLoading}
+            initialIntroStyle={selectedIntroStyle}
           />
         )}
 
