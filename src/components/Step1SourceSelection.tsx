@@ -384,7 +384,7 @@ export const Step1SourceSelection: React.FC<Step1Props> = ({
               <div className="space-y-1.5">
                 <label className="text-xs font-medium text-stone-300 flex items-center gap-1.5">
                   <ExternalLink className="w-3.5 h-3.5 text-stone-400" />
-                  <span>Link / Nguồn Đọc Online (Tùy chọn)</span>
+                  <span>Liên Kết Tham Khảo (Tùy Chọn)</span>
                 </label>
                 <input
                   type="text"
@@ -843,7 +843,7 @@ export const Step1SourceSelection: React.FC<Step1Props> = ({
               {isLoading ? (
                 <>
                   <Loader2 className="w-5 h-5 animate-spin text-amber-200" />
-                  <span>AI Đang Đọc & Nhận Diện Dữ Liệu...</span>
+                  <span>AI Đang Phân Tích & Nhận Diện Dữ Liệu...</span>
                 </>
               ) : (
                 <>
