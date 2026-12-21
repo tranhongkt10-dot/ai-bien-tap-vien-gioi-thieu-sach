@@ -132,7 +132,7 @@ export const Step1SourceSelection: React.FC<Step1Props> = ({
   // Online Reading Execution Handler
   const handleOnlineAnalyze = async (mode: 'full' | 'reader-only' | 'step2' = 'full') => {
     if (!onlineBookTitle.trim()) {
-      setError('Vui lòng nhập tên cuốn sách để đọc trực tuyến.');
+      setError('Vui lòng nhập tên cuốn sách để phân tích thông tin.');
       return;
     }
 
@@ -161,7 +161,7 @@ export const Step1SourceSelection: React.FC<Step1Props> = ({
       const resData = await response.json();
 
       if (!response.ok || !resData.success) {
-        throw new Error(resData.error || 'Đọc sách trực tuyến và biên tập thất bại.');
+        throw new Error(resData.error || 'Phân tích thông tin sách và biên tập thất bại.');
       }
 
       const { metadata, dna, reviewResult, onlineBook } = resData.data;
@@ -182,7 +182,7 @@ export const Step1SourceSelection: React.FC<Step1Props> = ({
       }
     } catch (err: any) {
       console.error(err);
-      setError(err.message || 'Đã xảy ra lỗi khi đọc sách trực tuyến và biên soạn bài giới thiệu.');
+      setError(err.message || 'Đã xảy ra lỗi khi phân tích thông tin sách và biên soạn bài giới thiệu.');
     } finally {
       clearTimeout(timer1);
       clearTimeout(timer2);
@@ -288,7 +288,7 @@ export const Step1SourceSelection: React.FC<Step1Props> = ({
             }`}
           >
             <Globe className="w-4 h-4 text-amber-300" />
-            <span>Đọc Sách Trực Tuyến & Viết Bài</span>
+            <span>Phân Tích Sách & Viết Bài</span>
             <span className="text-[10px] bg-amber-400 text-stone-950 px-2 py-0.5 rounded-full font-bold uppercase tracking-wider shadow-xs">
               Mới
             </span>
@@ -341,10 +341,10 @@ export const Step1SourceSelection: React.FC<Step1Props> = ({
             <div className="bg-gradient-to-r from-amber-950/70 via-stone-900 to-stone-950 p-4 sm:p-5 rounded-2xl border border-amber-500/30 space-y-2 relative overflow-hidden">
               <div className="flex items-center gap-2 text-amber-300 font-bold text-sm">
                 <Globe className="w-4 h-4 text-amber-400" />
-                <span>Tính Năng Tự Động Đọc Sách Trực Tuyến & Viết Bài Hoàn Chỉnh</span>
+                <span>Phân Tích Thông Tin Sách & Biên Soạn Bài Giới Thiệu</span>
               </div>
               <p className="text-xs sm:text-sm text-stone-300 leading-relaxed max-w-4xl">
-                Chỉ cần nhập <strong>Tên cuốn sách</strong> và <strong>Tên tác giả</strong> (hoặc chọn 1 chạm trong danh mục kinh điển bên dưới), nền tảng AI sẽ <strong>tự động đọc trực tuyến toàn bộ tác phẩm</strong>, tái hiện các chương đọc sách sinh động, bóc tách Siêu dữ liệu + ADN cuốn sách và <strong>viết bài giới thiệu sách 5 tầng hoàn chỉnh</strong> cho thư viện trường học ngay lập tức!
+                Nhập <strong>Tên cuốn sách</strong> và <strong>Tên tác giả</strong> hoặc chọn một tác phẩm mẫu để AI phân tích thông tin, lập hồ sơ đọc sách, nhận diện các đặc điểm nổi bật và <strong>biên soạn bài giới thiệu hoàn chỉnh</strong>. Kết quả được xây dựng từ dữ liệu bạn cung cấp và tri thức sẵn có của AI; <strong>đường dẫn tham khảo không có nghĩa là hệ thống đã truy cập hoặc đọc toàn văn</strong>. Để bài viết sát với ấn bản đang sử dụng, hãy tải lên PDF có nội dung hoặc dán văn bản/trích đoạn sách, rồi kiểm tra lại các dữ kiện trước khi xuất bản.
               </p>
             </div>
 
@@ -390,7 +390,7 @@ export const Step1SourceSelection: React.FC<Step1Props> = ({
                   type="text"
                   value={onlineUrl}
                   onChange={(e) => setOnlineUrl(e.target.value)}
-                  placeholder="https://... (hoặc để trống để AI tự động tìm và đọc toàn tập)"
+                  placeholder="Dán đường dẫn tham khảo (hệ thống không bảo đảm truy cập được nội dung liên kết)"
                   className="w-full bg-stone-900 border border-stone-800 focus:border-amber-500 rounded-xl px-4 py-2.5 text-xs text-stone-200 placeholder-stone-600 focus:outline-none focus:ring-2 focus:ring-amber-500/30"
                 />
               </div>
@@ -476,22 +476,22 @@ export const Step1SourceSelection: React.FC<Step1Props> = ({
                 <div className="flex items-center gap-3">
                   <Loader2 className="w-5 h-5 animate-spin text-amber-400" />
                   <span className="text-sm font-bold text-amber-200">
-                    Nền tảng AI đang đọc trực tuyến cuốn sách &ldquo;{onlineBookTitle}&rdquo;...
+                    AI đang phân tích thông tin và biên soạn nội dung cho cuốn sách &ldquo;{onlineBookTitle}&rdquo;...
                   </span>
                 </div>
 
                 <div className="grid grid-cols-1 sm:grid-cols-4 gap-2 text-xs pt-1">
                   <div className={`p-2 rounded-xl border ${onlineLoadingStage >= 1 ? 'bg-amber-600/30 border-amber-500 text-amber-200' : 'bg-stone-900 border-stone-800 text-stone-500'}`}>
-                    1. Tìm kiếm & tải tác phẩm online
+                    1. Tiếp nhận thông tin và nguồn tham khảo
                   </div>
                   <div className={`p-2 rounded-xl border ${onlineLoadingStage >= 2 ? 'bg-amber-600/30 border-amber-500 text-amber-200' : 'bg-stone-900 border-stone-800 text-stone-500'}`}>
-                    2. Đọc sâu & tái hiện các chương
+                    2. Phân tích dữ kiện sách có thể xác minh
                   </div>
                   <div className={`p-2 rounded-xl border ${onlineLoadingStage >= 3 ? 'bg-amber-600/30 border-amber-500 text-amber-200' : 'bg-stone-900 border-stone-800 text-stone-500'}`}>
-                    3. Bóc tách Siêu dữ liệu & ADN
+                    3. Lập hồ sơ sách và nhận diện DNA
                   </div>
                   <div className={`p-2 rounded-xl border ${onlineLoadingStage >= 4 ? 'bg-amber-600/30 border-amber-500 text-amber-200' : 'bg-stone-900 border-stone-800 text-stone-500'}`}>
-                    4. Viết bài giới thiệu hoàn chỉnh
+                    4. Biên soạn bài giới thiệu hoàn chỉnh
                   </div>
                 </div>
               </div>
@@ -507,7 +507,7 @@ export const Step1SourceSelection: React.FC<Step1Props> = ({
                 className="px-4 py-3 rounded-xl bg-stone-800 hover:bg-stone-700 text-stone-200 border border-stone-700 text-xs font-bold flex items-center gap-2 transition cursor-pointer disabled:opacity-50"
               >
                 <BookOpen className="w-4 h-4 text-amber-400" />
-                <span>Mở Trình Đọc Sách Trực Tuyến</span>
+                <span>Mở Hồ Sơ Đọc & Gợi Ý Thảo Luận</span>
               </button>
 
               {/* Action 2: Go to Step 2 for metadata review */}
@@ -518,7 +518,7 @@ export const Step1SourceSelection: React.FC<Step1Props> = ({
                 className="px-4 py-3 rounded-xl bg-stone-800 hover:bg-stone-700 text-stone-200 border border-stone-700 text-xs font-bold flex items-center gap-2 transition cursor-pointer disabled:opacity-50"
               >
                 <Compass className="w-4 h-4 text-stone-400" />
-                <span>Đọc Sách & Rà Soát Siêu Dữ Liệu (Qua Bước 2)</span>
+                <span>Phân Tích Thông Tin & Rà Soát Siêu Dữ Liệu (Qua Bước 2)</span>
               </button>
 
               {/* Action 3: Complete Review immediately (Recommended) */}
@@ -531,12 +531,12 @@ export const Step1SourceSelection: React.FC<Step1Props> = ({
                 {isLoading ? (
                   <>
                     <Loader2 className="w-4 h-4 animate-spin text-white" />
-                    <span>Đang Đọc & Biên Soạn...</span>
+                    <span>Đang Phân Tích & Biên Soạn...</span>
                   </>
                 ) : (
                   <>
                     <Sparkles className="w-4 h-4 text-amber-200" />
-                    <span>🚀 Đọc Trực Tuyến & Viết Bài Hoàn Chỉnh Ngay</span>
+                    <span>🚀 Phân Tích Sách & Viết Bài Hoàn Chỉnh</span>
                   </>
                 )}
               </button>
