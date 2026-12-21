@@ -200,11 +200,11 @@ export const Step4ReviewOutput: React.FC<Step4Props> = ({
         setIsModalOpen(true);
         if (onOpenOnlineReader) onOpenOnlineReader(resData.data.onlineBook);
       } else {
-        alert('Chưa thể tải dữ liệu đọc trực tuyến cho cuốn sách này.');
+        alert('Chưa thể tạo hồ sơ đọc và gợi ý nội dung cho cuốn sách này.');
       }
     } catch (err) {
       console.error(err);
-      alert('Đã xảy ra lỗi khi tải dữ liệu đọc trực tuyến.');
+      alert('Đã xảy ra lỗi khi tạo hồ sơ đọc sách.');
     } finally {
       setIsLoadingReader(false);
     }
@@ -368,14 +368,14 @@ export const Step4ReviewOutput: React.FC<Step4Props> = ({
             onClick={handleOpenReader}
             disabled={isLoadingReader}
             className="px-4 py-2.5 bg-gradient-to-r from-emerald-600 via-teal-600 to-emerald-700 hover:from-emerald-500 hover:to-teal-600 text-white rounded-xl shadow-md font-bold text-xs flex items-center gap-2 transition border border-emerald-400/40 cursor-pointer disabled:opacity-50"
-            title="Mở trình đọc sách trực tuyến với các chương, audio và trích đoạn"
+            title="Mở hồ sơ đọc sách với phần gợi ý đọc, thông tin nhân vật và chức năng nghe nội dung"
           >
             {isLoadingReader ? (
               <RefreshCw className="w-4 h-4 animate-spin text-emerald-200" />
             ) : (
               <BookOpen className="w-4 h-4 text-emerald-200" />
             )}
-            <span>{isLoadingReader ? 'Đang đọc online...' : 'Đọc Sách Trực Tuyến'}</span>
+            <span>{isLoadingReader ? 'Đang tạo hồ sơ đọc...' : 'Mở Hồ Sơ Đọc'}</span>
           </button>
 
           {/* Download Word (.docx) */}
@@ -576,9 +576,9 @@ export const Step4ReviewOutput: React.FC<Step4Props> = ({
           className="flex items-center gap-2 px-4 py-3 font-semibold text-xs sm:text-sm border-b-2 border-transparent text-emerald-400 hover:text-emerald-300 hover:bg-emerald-950/40 transition cursor-pointer"
         >
           <BookOpen className="w-4 h-4 text-emerald-400" />
-          <span>Đọc Sách Online</span>
+          <span>Hồ Sơ Đọc & Gợi Ý</span>
           <span className="text-[10px] bg-emerald-500/20 text-emerald-300 px-1.5 py-0.5 rounded-full font-bold">
-            E-Reader
+            Gợi ý đọc
           </span>
         </button>
       </div>
