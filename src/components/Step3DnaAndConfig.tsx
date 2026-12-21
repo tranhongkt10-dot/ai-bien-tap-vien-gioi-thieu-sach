@@ -70,7 +70,8 @@ export const Step3DnaAndConfig: React.FC<Step3Props> = ({
   // Secondary fine-tuning
   const [narratorVoice, setNarratorVoice] = useState<NarratorVoice>('librarian');
   const [targetGrade, setTargetGrade] = useState<TargetGrade>('whole_school');
-  const [narrativeStyle, setNarrativeStyle] = useState<NarrativeStyleId>('ai_auto');
+  const [narrativeStyle, setNarrativeStyle] = useState<NarrativeStyleId>('book_self_narrative');
+  const [narrativeMode, setNarrativeMode] = useState<'manual' | 'auto'>('manual');
   const [showAdvancedHooks, setShowAdvancedHooks] = useState<boolean>(false);
 
   const [customNote, setCustomNote] = useState('');
@@ -365,8 +366,16 @@ export const Step3DnaAndConfig: React.FC<Step3Props> = ({
               Chọn một cách triển khai nội dung cụ thể. AI sẽ viết theo lựa chọn này, kết hợp với kiểu trình bày ở trên.
             </p>
           </div>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
-            {NARRATIVE_STYLES.map((s) => {
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <button type="button" onClick={() => { setNarrativeMode('manual'); if (narrativeStyle === 'ai_auto') setNarrativeStyle('book_self_narrative'); }} aria-pressed={narrativeMode === 'manual'} className={`rounded-xl border p-4 text-left transition-all ${narrativeMode === 'manual' ? 'border-emerald-400 bg-emerald-950/40 ring-2 ring-emerald-500/30' : 'border-stone-700 bg-stone-950/60 hover:border-emerald-700'}`}>
+              <span className="block text-sm font-bold text-emerald-200">✍️ Cá nhân tự chọn</span><span className="mt-1 block text-xs text-stone-300">Bạn trực tiếp chọn một lối viết trong danh sách bên dưới.</span>
+            </button>
+            <button type="button" onClick={() => { setNarrativeMode('auto'); setNarrativeStyle('ai_auto'); }} aria-pressed={narrativeMode === 'auto'} className={`rounded-xl border p-4 text-left transition-all ${narrativeMode === 'auto' ? 'border-sky-400 bg-sky-950/40 ring-2 ring-sky-500/30' : 'border-stone-700 bg-stone-950/60 hover:border-sky-700'}`}>
+              <span className="block text-sm font-bold text-sky-200">🤖 AI tự động chọn</span><span className="mt-1 block text-xs text-stone-300">AI phân tích nội dung sách và tự chọn lối viết phù hợp nhất.</span>
+            </button>
+          </div>
+          {narrativeMode === 'manual' && <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+            {NARRATIVE_STYLES.filter((s) => s.id !== 'ai_auto').map((s) => {
               const isSelected = narrativeStyle === s.id;
               return (
                 <button
@@ -395,9 +404,9 @@ export const Step3DnaAndConfig: React.FC<Step3Props> = ({
                 </button>
               );
             })}
-          </div>
+          </div>}
           <p className="text-[11px] text-emerald-300">
-            Đã chọn: {NARRATIVE_STYLES.find((s) => s.id === narrativeStyle)?.name || 'AI Tự Chọn Tối Ưu'}
+            {narrativeMode === 'auto' ? 'Đang bật: AI tự động phân tích và chọn lối viết.' : `Đang bật: Cá nhân tự chọn — ${NARRATIVE_STYLES.find((s) => s.id === narrativeStyle)?.name || 'Chưa chọn'}`}
           </p>
         </div>
 
