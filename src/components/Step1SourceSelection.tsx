@@ -856,7 +856,8 @@ export const Step1SourceSelection: React.FC<Step1Props> = ({
           </div>
         )}
 
-            {/* STYLE PICKER: choose before book analysis */}
+            {/* {activeTab !== 'online' && (
+            STYLE PICKER: choose before book analysis */}
             <div className="rounded-2xl border-2 border-amber-500/50 bg-amber-950/30 p-5 space-y-4">
               <div>
                 <h3 className="text-sm sm:text-base font-black text-amber-200 uppercase tracking-wide">BƯỚC TIẾP THEO: CHỌN PHONG CÁCH GIỚI THIỆU SÁCH</h3>
@@ -875,6 +876,7 @@ export const Step1SourceSelection: React.FC<Step1Props> = ({
               </div>}
               <p className="text-xs font-semibold text-amber-300">Đã chọn: {INTRO_STYLES.find((style) => style.id === selectedIntroStyle)?.name || 'Chưa chọn'}</p>
             </div>
+        )}
 
         {/* Action Button for Non-Online tabs */}
         {activeTab !== 'online' && (
