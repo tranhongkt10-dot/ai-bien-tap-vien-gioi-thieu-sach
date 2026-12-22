@@ -251,7 +251,7 @@ export const Step3DnaAndConfig: React.FC<Step3Props> = ({
       </div>
 
       {/* AI TITLE EDITOR */}
-      <div className="rounded-2xl border border-amber-600/40 bg-gradient-to-br from-amber-950/30 via-stone-900 to-stone-900 p-5 sm:p-6 shadow-lg space-y-4">
+      <div className="ai-title-panel rounded-2xl border border-amber-600/40 bg-gradient-to-br from-amber-950/30 via-stone-900 to-stone-900 p-5 sm:p-6 shadow-lg space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
             <h3 className="text-lg font-bold text-amber-100 flex items-center gap-2">
