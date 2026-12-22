@@ -212,6 +212,7 @@ export interface GenerationConfig {
   narrativeStyle: NarrativeStyleId;
   introFormat?: IntroPresentationFormat;
   introStyle?: IntroStyleCategory;
+  customTitle?: string;
   customNote?: string;
   selectedQuote?: {
     text: string;
