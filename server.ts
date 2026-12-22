@@ -452,6 +452,103 @@ function getNarrativeStyleInstructions(style?: string): string {
 }
 
 // ----------------------------------------------------
+// ROUTE: /api/suggest-introduction-titles
+// Generates five age-appropriate editorial title options.
+// ----------------------------------------------------
+app.post('/api/suggest-introduction-titles', async (req, res) => {
+  try {
+    const { metadata, dna, introStyle, introFormat, narrativeStyle } = req.body;
+    if (!metadata?.title) return res.status(400).json({ error: 'Thiếu thông tin cuốn sách.' });
+
+    const ai = getGenAI();
+    const styleInstruction = getStyleInstructions(introStyle);
+    const prompt = `
+Bạn là Tổng biên tập chuyên đặt tiêu đề giới thiệu sách cho thư viện trường tiểu học.
+Hãy tạo ĐÚNG 5 tiêu đề tiếng Việt, mỗi tiêu đề theo một hướng khác nhau:
+1. Gợi tò mò bằng câu hỏi hoặc điều bất ngờ có thật.
+2. Giàu cảm xúc, chạm đến tình cảm trong sáng.
+3. Giàu hình ảnh văn học nhưng không khoa trương.
+4. Khám phá, bí ẩn vừa phải, không giật gân.
+5. Ngắn gọn, nhấn mạnh thông điệp hoặc bài học của tác phẩm.
+
+THÔNG TIN SÁCH:
+Tên sách: ${metadata.title}
+Tác giả: ${metadata.author || 'Chưa rõ'}
+Thể loại: ${metadata.genre || 'Chưa rõ'}
+Đối tượng: ${metadata.targetAudience || 'Học sinh tiểu học'}
+Chi tiết nổi bật đã có căn cứ: ${JSON.stringify(metadata.highlights || [])}
+
+DNA TÁC PHẨM:
+Nhân vật: ${dna?.centralCharacter || ''}
+Bối cảnh: ${dna?.setting || ''}
+Xung đột/vấn đề: ${dna?.conflict || ''}
+Chi tiết đặc trưng: ${JSON.stringify(dna?.uniqueDetails || [])}
+Khoảnh khắc: ${dna?.evokingMoment || ''}
+Cảm xúc: ${dna?.dominantEmotion || ''}
+Thông điệp/điểm khác biệt: ${dna?.differentiator || ''}
+Gợi tò mò: ${JSON.stringify(dna?.curiosityTriggers || [])}
+
+Phong cách đã chọn: ${introStyle || 'AI tự chọn'}
+Hướng dẫn phong cách: ${styleInstruction}
+Hình thức trình bày: ${introFormat || 'tự động'}
+Thủ pháp bổ trợ: ${narrativeStyle || 'tự nhiên'}
+
+QUY TẮC:
+- Mỗi tiêu đề khoảng 6–14 từ nếu phù hợp; ưu tiên ngắn, dễ đọc, dễ nhớ.
+- Trong sáng, tự nhiên, phù hợp học sinh lớp 1–5.
+- Bám sát chi tiết và tinh thần thật của tác phẩm; không bịa tình tiết, lời thoại hoặc thông điệp.
+- Không dùng từ nặng nề, hình sự hóa hay bi kịch hóa như "lời thú tội", "tội ác", "trả giá đắt đỏ" nếu không phù hợp.
+- Không tiết lộ kết thúc hoặc nút thắt quan trọng.
+- Năm tiêu đề phải khác nhau về cách tiếp cận, không chỉ thay vài từ.
+- Chấm nội bộ từng tiêu đề theo độ hấp dẫn, chính xác, phù hợp lứa tuổi và phù hợp phong cách.
+- Chọn recommendedIndex là chỉ số 0–4 của tiêu đề tốt nhất; giải thích ngắn gọn vì sao.
+- Chỉ trả JSON theo schema, không thêm văn bản ngoài JSON.
+`;
+
+    const response = await generateContentWithRetry(ai, {
+      model: DEFAULT_TEXT_MODEL,
+      contents: prompt,
+      config: {
+        responseMimeType: 'application/json',
+        responseSchema: {
+          type: Type.OBJECT,
+          properties: {
+            suggestions: {
+              type: Type.ARRAY,
+              items: {
+                type: Type.OBJECT,
+                properties: {
+                  title: { type: Type.STRING },
+                  approach: { type: Type.STRING },
+                  rationale: { type: Type.STRING },
+                  score: { type: Type.INTEGER },
+                },
+                required: ['title', 'approach', 'rationale', 'score'],
+              },
+            },
+            recommendedIndex: { type: Type.INTEGER },
+            recommendationReason: { type: Type.STRING },
+          },
+          required: ['suggestions', 'recommendedIndex', 'recommendationReason'],
+        },
+        maxOutputTokens: 2048,
+      },
+    });
+
+    const parsed = cleanAndParseJSON(response.text || '{}');
+    if (!Array.isArray(parsed.suggestions) || parsed.suggestions.length < 5) {
+      throw new Error('AI chưa tạo đủ 5 phương án tiêu đề. Vui lòng thử lại.');
+    }
+    parsed.suggestions = parsed.suggestions.slice(0, 5);
+    parsed.recommendedIndex = Math.max(0, Math.min(4, Number(parsed.recommendedIndex) || 0));
+    return res.json({ success: true, data: parsed });
+  } catch (err: any) {
+    console.error('Error in /api/suggest-introduction-titles:', err);
+    return res.status(500).json({ error: formatGeminiErrorMessage(err, 'Không thể tạo gợi ý tiêu đề lúc này.') });
+  }
+});
+
+// ----------------------------------------------------
 // ROUTE 2: /api/generate-introduction
 // Generates Continuous Prose Book Introduction & Evaluates via 5 Virtual Editors
 // ----------------------------------------------------
@@ -500,6 +597,7 @@ ${getNarrativeStyleInstructions(config?.narrativeStyle)}
 
 4. CẤU TRÚC BÀI GIỚI THIỆU:
 - Tiêu đề: Ngắn, có hình ảnh, cảm xúc, tò mò, phù hợp tiểu học, gợi đúng tinh thần tác phẩm, không tiết lộ hết nội dung.
+- NẾU NGƯỜI DÙNG ĐÃ CHỌN customTitle, PHẢI DÙNG CHÍNH XÁC TIÊU ĐỀ ĐÓ, không tự đổi hoặc sáng tác tiêu đề khác. Tiêu đề phải được giữ nguyên trong trường title của kết quả.
 - Thân bài: Bài văn xuôi liền mạch xuất sắc (hoặc lời thoại sinh động nếu chọn hình thức Hoạt cảnh), chuyển tiếp tự nhiên theo Hình thức và Phong cách đã chọn.
 - Luôn giữ CTA cuối bài: Lời mời tự nhiên đến Thư viện ${schoolName} gặp ${librarianTitle.toLowerCase()} ${librarianName} mượn sách.
 
@@ -561,6 +659,7 @@ DNA CUỐN SÁCH:
 CẤU HÌNH BÀI VIẾT:
 - Hình thức giới thiệu (Kiểu): ${config.introFormat || 'ai_auto_format'}
 - Phong cách tiếp cận: ${config.introStyle || 'ai_auto_style'}
+- TIÊU ĐỀ ĐÃ ĐƯỢC NGƯỜI DÙNG CHỌN: ${config.customTitle || 'AI tự đặt theo quy tắc biên tập'}
 - Người kể chuyện: ${config.narratorVoice}
 - Độ tuổi học sinh target: ${config.targetGrade}
 - Thủ pháp dẫn dắt bổ trợ: ${config.narrativeStyle}${selectedQuotePrompt}
@@ -620,6 +719,7 @@ Hãy viết bài giới thiệu sách theo đúng HÌNH THỨC (${config.introFo
 
     const jsonText = response.text || '{}';
     const parsed = cleanAndParseJSON(jsonText);
+    if (config?.customTitle?.trim()) parsed.title = config.customTitle.trim();
 
     // Run rigorous spellcheck and typography check before returning
     let spellCheckReport = null;
