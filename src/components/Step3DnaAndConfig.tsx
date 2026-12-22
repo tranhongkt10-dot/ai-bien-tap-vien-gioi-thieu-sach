@@ -110,17 +110,17 @@ export const Step3DnaAndConfig: React.FC<Step3Props> = ({
     }
   };
 
+  // Secondary fine-tuning
+  const [narratorVoice, setNarratorVoice] = useState<NarratorVoice>('librarian');
+  const [targetGrade, setTargetGrade] = useState<TargetGrade>('whole_school');
+  const [narrativeStyle, setNarrativeStyle] = useState<NarrativeStyleId>('book_self_narrative');
+
   useEffect(() => {
     generateTitleSuggestions();
     // Generate a fresh set when the book or editorial direction changes.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [metadata.title, metadata.author, introStyle, introFormat, narrativeStyle]);
 
-
-  // Secondary fine-tuning
-  const [narratorVoice, setNarratorVoice] = useState<NarratorVoice>('librarian');
-  const [targetGrade, setTargetGrade] = useState<TargetGrade>('whole_school');
-  const [narrativeStyle, setNarrativeStyle] = useState<NarrativeStyleId>('book_self_narrative');
   const [narrativeMode, setNarrativeMode] = useState<'manual' | 'auto'>('manual');
   const [showAdvancedHooks, setShowAdvancedHooks] = useState<boolean>(false);
 
