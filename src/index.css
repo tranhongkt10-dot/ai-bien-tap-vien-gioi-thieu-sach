@@ -86,3 +86,45 @@ input::placeholder, textarea::placeholder { color: #91a0b0 !important; }
 [class*="text-emerald-300"], [class*="text-emerald-400"] { color: #26734d !important; }
 * { scrollbar-color: #c5d3e0 #edf2f7; scrollbar-width: thin; }
 @media (max-width: 640px) { header .max-w-7xl { padding-top: 12px; padding-bottom: 12px; } }
+
+
+/* AI title suggestions: explicit high-contrast colors in the light library theme */
+.ai-title-panel {
+  background: linear-gradient(135deg, #edf4fa 0%, #ffffff 100%) !important;
+  border: 1px solid #cbd9e7 !important;
+  color: #20364f !important;
+}
+.ai-title-panel h3,
+.ai-title-panel label { color: #19466f !important; }
+.ai-title-panel p { color: #52677d !important; }
+.ai-title-panel button.rounded-xl {
+  background: #ffffff !important;
+  border: 1px solid #cbd8e5 !important;
+  color: #20364f !important;
+  opacity: 1 !important;
+}
+.ai-title-panel button.rounded-xl:hover {
+  background: #f0f6fb !important;
+  border-color: #6c9fce !important;
+}
+.ai-title-panel button.rounded-xl p.text-stone-100 {
+  color: #183d5f !important;
+  opacity: 1 !important;
+}
+.ai-title-panel button.rounded-xl p.text-stone-400,
+.ai-title-panel button.rounded-xl p.text-stone-500 {
+  color: #52677d !important;
+  opacity: 1 !important;
+}
+.ai-title-panel button.rounded-xl span { opacity: 1 !important; }
+.ai-title-panel button.rounded-xl span.text-amber-400 { color: #245b91 !important; }
+.ai-title-panel button.rounded-xl span.bg-amber-400 { background: #dceaf6 !important; color: #19466f !important; }
+.ai-title-panel input {
+  background: #ffffff !important;
+  color: #20364f !important;
+  border-color: #b9cadb !important;
+}
+.ai-title-panel input::placeholder { color: #71869b !important; }
+.ai-title-panel .text-emerald-200 { color: #246044 !important; }
+.ai-title-panel .bg-emerald-950\/30 { background: #eaf5ef !important; }
+.ai-title-panel .text-red-200 { color: #a33b32 !important; }
