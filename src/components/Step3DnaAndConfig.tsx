@@ -70,6 +70,52 @@ export const Step3DnaAndConfig: React.FC<Step3Props> = ({
   const [introStyle, setIntroStyle] = useState<IntroStyleCategory>(initialIntroStyle);
   const [introMode, setIntroMode] = useState<'manual' | 'auto'>(initialIntroStyle === 'ai_auto_style' ? 'auto' : 'manual');
 
+  // AI title editor: five suggestions, one recommended title, and manual editing.
+  const [titleSuggestions, setTitleSuggestions] = useState<Array<{ title: string; approach: string; rationale: string; score: number }>>([]);
+  const [selectedTitle, setSelectedTitle] = useState('');
+  const [titleLoading, setTitleLoading] = useState(false);
+  const [titleError, setTitleError] = useState('');
+  const [titleRecommendation, setTitleRecommendation] = useState('');
+
+  const generateTitleSuggestions = async () => {
+    setTitleLoading(true);
+    setTitleError('');
+    try {
+      const response = await fetch(`${import.meta.env.VITE_API_BASE_URL || ''}/api/suggest-introduction-titles`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          metadata,
+          dna,
+          introStyle,
+          introFormat,
+          narrativeStyle,
+        }),
+      });
+      const result = await response.json();
+      if (!response.ok || !result.success) {
+        throw new Error(result.error || 'Chưa tạo được gợi ý tiêu đề.');
+      }
+      const suggestions = Array.isArray(result.data?.suggestions) ? result.data.suggestions.slice(0, 5) : [];
+      if (suggestions.length !== 5) throw new Error('AI chưa trả về đủ 5 tiêu đề. Cô vui lòng thử lại.');
+      setTitleSuggestions(suggestions);
+      const recommended = suggestions[Math.max(0, Math.min(4, Number(result.data.recommendedIndex) || 0))];
+      setSelectedTitle(recommended.title);
+      setTitleRecommendation(result.data.recommendationReason || recommended.rationale || '');
+    } catch (error: any) {
+      setTitleError(error.message || 'Có lỗi khi tạo tiêu đề.');
+    } finally {
+      setTitleLoading(false);
+    }
+  };
+
+  useEffect(() => {
+    generateTitleSuggestions();
+    // Generate a fresh set when the book or editorial direction changes.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [metadata.title, metadata.author, introStyle, introFormat, narrativeStyle]);
+
+
   // Secondary fine-tuning
   const [narratorVoice, setNarratorVoice] = useState<NarratorVoice>('librarian');
   const [targetGrade, setTargetGrade] = useState<TargetGrade>('whole_school');
@@ -92,6 +138,7 @@ export const Step3DnaAndConfig: React.FC<Step3Props> = ({
     onStartGeneration({
       introFormat,
       introStyle,
+      customTitle: selectedTitle.trim(),
       narratorVoice,
       targetGrade,
       narrativeStyle,
@@ -199,6 +246,72 @@ export const Step3DnaAndConfig: React.FC<Step3Props> = ({
             </span>
             <p className="text-stone-200 leading-relaxed">{dna.curiosityTriggers?.[0] || dna.differentiator}</p>
           </div>
+        </div>
+      </div>
+
+      {/* AI TITLE EDITOR */}
+      <div className="rounded-2xl border border-amber-600/40 bg-gradient-to-br from-amber-950/30 via-stone-900 to-stone-900 p-5 sm:p-6 shadow-lg space-y-4">
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h3 className="text-lg font-bold text-amber-100 flex items-center gap-2">
+              <Sparkles className="w-5 h-5 text-amber-400" />
+              SÁNG TẠO TIÊU ĐỀ GIỚI THIỆU SÁCH
+            </h3>
+            <p className="mt-1 text-xs text-stone-300">
+              AI đề xuất 5 cách đặt tên, tự chọn phương án nổi bật nhất. Cô có thể chọn hoặc sửa lại.
+            </p>
+          </div>
+          <button type="button" onClick={generateTitleSuggestions} disabled={titleLoading}
+            className="inline-flex items-center gap-2 rounded-lg border border-amber-500/50 bg-amber-500/10 px-3 py-2 text-xs font-semibold text-amber-200 hover:bg-amber-500/20 disabled:opacity-50">
+            {titleLoading ? <Loader2 className="h-4 w-4 animate-spin" /> : <Sparkles className="h-4 w-4" />}
+            {titleLoading ? 'Đang sáng tạo...' : 'Tạo 5 tiêu đề khác'}
+          </button>
+        </div>
+
+        {titleLoading && (
+          <div className="rounded-xl border border-stone-700 bg-stone-950/50 p-4 text-sm text-stone-300">
+            AI đang đọc chủ đề, nhân vật và thông điệp của cuốn sách để sáng tạo tiêu đề phù hợp...
+          </div>
+        )}
+        {titleError && (
+          <div className="rounded-xl border border-red-700/50 bg-red-950/30 p-3 text-xs text-red-200">
+            {titleError}
+            <button type="button" onClick={generateTitleSuggestions} className="ml-2 underline font-semibold">Thử lại</button>
+          </div>
+        )}
+        {!titleLoading && titleSuggestions.length > 0 && (
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+            {titleSuggestions.map((item, index) => {
+              const active = selectedTitle === item.title;
+              const recommended = titleSuggestions.findIndex((option) => option.title === selectedTitle) === index;
+              return (
+                <button key={index} type="button" onClick={() => setSelectedTitle(item.title)}
+                  className={`rounded-xl border p-4 text-left transition-all ${active ? 'border-amber-400 bg-amber-950/50 ring-2 ring-amber-500/20' : 'border-stone-700 bg-stone-950/50 hover:border-amber-700'}`}>
+                  <div className="flex items-start justify-between gap-2">
+                    <span className="text-[10px] uppercase tracking-wider font-bold text-amber-400">{item.approach || `Phương án ${index + 1}`}</span>
+                    <span className={`shrink-0 rounded-full px-2 py-0.5 text-[10px] font-bold ${active ? 'bg-amber-400 text-stone-950' : 'bg-stone-800 text-stone-300'}`}>
+                      {active ? 'ĐANG CHỌN' : `PHƯƠNG ÁN ${index + 1}`}
+                    </span>
+                  </div>
+                  <p className="mt-2 text-sm font-bold leading-relaxed text-stone-100">{item.title}</p>
+                  <p className="mt-2 text-xs leading-relaxed text-stone-400">{item.rationale}</p>
+                  <p className="mt-2 text-[10px] text-stone-500">Điểm đánh giá nội bộ: {item.score}/100</p>
+                </button>
+              );
+            })}
+          </div>
+        )}
+        {titleRecommendation && !titleLoading && (
+          <p className="rounded-lg bg-emerald-950/30 border border-emerald-800/40 px-3 py-2 text-xs text-emerald-200">
+            <strong>AI đề xuất:</strong> {titleRecommendation}
+          </p>
+        )}
+        <div className="space-y-2">
+          <label className="block text-xs font-bold uppercase tracking-wider text-amber-300">TIÊU ĐỀ SẼ DÙNG CHO BÀI GIỚI THIỆU</label>
+          <input value={selectedTitle} onChange={(event) => setSelectedTitle(event.target.value)}
+            placeholder="Chọn một tiêu đề ở trên hoặc tự nhập tiêu đề cô mong muốn..."
+            className="w-full rounded-xl border border-amber-700/50 bg-stone-950 px-4 py-3 text-sm font-semibold text-amber-100 outline-none focus:border-amber-400 focus:ring-2 focus:ring-amber-500/20" />
+          <p className="text-[11px] text-stone-400">Tiêu đề cô chỉnh sửa tại đây sẽ được giữ làm tiêu đề chính khi AI biên tập bài viết.</p>
         </div>
       </div>
 
