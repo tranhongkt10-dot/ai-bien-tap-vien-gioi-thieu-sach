@@ -856,9 +856,8 @@ export const Step1SourceSelection: React.FC<Step1Props> = ({
           </div>
         )}
 
-            {/* {activeTab !== 'online' && (
-            STYLE PICKER: choose before book analysis */}
-            <div className="rounded-2xl border-2 border-amber-500/50 bg-amber-950/30 p-5 space-y-4">
+            {activeTab !== 'online' && (
+              <div className="rounded-2xl border-2 border-amber-500/50 bg-amber-950/30 p-5 space-y-4">
               <div>
                 <h3 className="text-sm sm:text-base font-black text-amber-200 uppercase tracking-wide">BƯỚC TIẾP THEO: CHỌN PHONG CÁCH GIỚI THIỆU SÁCH</h3>
                 <p className="text-xs text-stone-300 mt-1">Chọn phong cách ngay sau khi chọn sách. Hệ thống sẽ ghi nhớ lựa chọn này và dùng khi phân tích, biên tập bài giới thiệu.</p>
