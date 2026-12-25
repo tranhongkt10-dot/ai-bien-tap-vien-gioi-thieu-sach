@@ -125,6 +125,8 @@ export const Step3DnaAndConfig: React.FC<Step3Props> = ({
   const [showAdvancedHooks, setShowAdvancedHooks] = useState<boolean>(false);
 
   const [customNote, setCustomNote] = useState('');
+  const [authorIntroRequest, setAuthorIntroRequest] = useState('');
+  const [authorStylePrompt, setAuthorStylePrompt] = useState('');
   const [selectedQuote, setSelectedQuote] = useState<{ text: string; author: string; category?: string } | null>(null);
   const [librarySettings, setLibrarySettings] = useState<SchoolLibrarySettings>(getSavedLibrarySettings());
 
@@ -144,6 +146,8 @@ export const Step3DnaAndConfig: React.FC<Step3Props> = ({
       targetGrade,
       narrativeStyle,
       customNote,
+      authorIntroRequest: authorIntroRequest.trim(),
+      authorStylePrompt: authorStylePrompt.trim(),
       selectedQuote: selectedQuote || undefined,
       librarySettings,
     });
@@ -595,7 +599,49 @@ export const Step3DnaAndConfig: React.FC<Step3Props> = ({
         </div>
 
         {/* ========================================================================= */}
-        {/* SECTION 6: GHI CHÚ BỔ SUNG CỦA THỦ THƯ */}
+        {/* SECTION 6: PROMPT RIÊNG DO TÁC GIẢ / THỦ THƯ SOẠN */}
+        {/* ========================================================================= */}
+        <div className="space-y-4 rounded-2xl border border-sky-700/50 bg-sky-950/20 p-5">
+          <div className="flex items-start gap-3">
+            <div className="rounded-xl border border-sky-500/30 bg-sky-500/10 p-2 text-sky-300"><Sparkles className="h-5 w-5" /></div>
+            <div>
+              <h4 className="text-sm font-bold uppercase tracking-wide text-sky-200">PROMPT RIÊNG – TÁC GIẢ TỰ VIẾT YÊU CẦU & PHONG CÁCH</h4>
+              <p className="mt-1 text-xs leading-relaxed text-stone-300">Cô có thể tự ra đề cho AI: muốn giới thiệu điều gì và muốn bài viết được thể hiện bằng giọng văn, cách kể chuyện như thế nào. Nội dung này sẽ được đưa trực tiếp vào yêu cầu biên tập.</p>
+            </div>
+          </div>
+          <div className="space-y-2">
+            <label className="block text-xs font-bold uppercase tracking-wide text-sky-200">A. YÊU CẦU GIỚI THIỆU – CÔ MUỐN AI VIẾT VỀ ĐIỀU GÌ?</label>
+            <textarea
+              value={authorIntroRequest}
+              onChange={(e) => setAuthorIntroRequest(e.target.value)}
+              rows={4}
+              maxLength={5000}
+              placeholder="Ví dụ: Tập trung giới thiệu hành trình trưởng thành của nhân vật; làm nổi bật tình bạn và lòng dũng cảm; mở đầu bằng một câu hỏi khiến học sinh tò mò; không kể hết cốt truyện; kết thúc bằng lời mời các em tìm đọc sách..."
+              className="w-full resize-y rounded-xl border border-sky-800/60 bg-stone-950 p-3 text-sm leading-relaxed text-stone-100 placeholder:text-stone-600 focus:border-sky-400 focus:outline-none focus:ring-2 focus:ring-sky-500/20"
+            />
+            <p className="text-right text-[10px] text-stone-500">{authorIntroRequest.length}/5000 ký tự</p>
+          </div>
+          <div className="space-y-2">
+            <label className="block text-xs font-bold uppercase tracking-wide text-sky-200">B. PHONG CÁCH GIỚI THIỆU – CÔ MUỐN AI VIẾT NHƯ THẾ NÀO?</label>
+            <textarea
+              value={authorStylePrompt}
+              onChange={(e) => setAuthorStylePrompt(e.target.value)}
+              rows={4}
+              maxLength={5000}
+              placeholder="Ví dụ: Giọng kể tự nhiên, giàu hình ảnh như một câu chuyện kể bên trang sách; có nhịp điệu khi đọc phát thanh; dí dỏm vừa phải, gần gũi học sinh lớp 3–5; câu văn ngắn, giàu cảm xúc; tránh sáo ngữ và không dùng lời dẫn khuôn mẫu..."
+              className="w-full resize-y rounded-xl border border-sky-800/60 bg-stone-950 p-3 text-sm leading-relaxed text-stone-100 placeholder:text-stone-600 focus:border-sky-400 focus:outline-none focus:ring-2 focus:ring-sky-500/20"
+            />
+            <p className="text-right text-[10px] text-stone-500">{authorStylePrompt.length}/5000 ký tự</p>
+          </div>
+          {(authorIntroRequest || authorStylePrompt) && (
+            <div className="rounded-xl border border-sky-800/50 bg-stone-950/70 p-3 text-xs text-sky-100">
+              <strong>Đã có PROMPT riêng:</strong> AI sẽ kết hợp yêu cầu và phong cách cô nhập với dữ liệu sách, kiểu giới thiệu, lựa chọn biên tập và các nguyên tắc kiểm chứng nội dung.
+            </div>
+          )}
+        </div>
+
+        {/* ========================================================================= */}
+        {/* SECTION 7: GHI CHÚ BỔ SUNG CỦA THỦ THƯ */}
         {/* ========================================================================= */}
         <div className="space-y-2 pt-2 border-t border-stone-800">
           <label className="block text-xs font-bold text-stone-300 uppercase tracking-wider flex items-center gap-2">
