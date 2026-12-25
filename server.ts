@@ -569,6 +569,14 @@ app.post('/api/generate-introduction', async (req, res) => {
 
     const formatInstruction = getFormatInstructions(config?.introFormat, schoolName, fullLibrarian);
     const styleInstruction = getStyleInstructions(config?.introStyle);
+    const authorPromptInstruction = [
+      config?.authorIntroRequest?.trim()
+        ? `YÊU CẦU GIỚI THIỆU RIÊNG DO NGƯỜI DÙNG SOẠN:\n${config.authorIntroRequest.trim()}`
+        : '',
+      config?.authorStylePrompt?.trim()
+        ? `PHONG CÁCH GIỚI THIỆU RIÊNG DO NGƯỜI DÙNG SOẠN:\n${config.authorStylePrompt.trim()}`
+        : '',
+    ].filter(Boolean).join('\\n\\n');
 
     const systemPrompt = `============================================================
 📚📖 MASTER PROMPT FINAL — HỆ THỐNG GIỚI THIỆU SÁCH THƯ VIỆN TIỂU HỌC
@@ -585,6 +593,8 @@ THƯ VIỆN ${schoolName.toUpperCase()} (${fullLibrarian.toUpperCase()})
 ${formatInstruction}
 
 ${styleInstruction}
+
+${authorPromptInstruction ? `9. ƯU TIÊN PROMPT RIÊNG DO NGƯỜI DÙNG SOẠN:\n${authorPromptInstruction}\n- Xem đây là chỉ dẫn biên tập bổ sung có chủ đích; ưu tiên thực hiện khi không mâu thuẫn với dữ kiện nguồn, an toàn, sự phù hợp lứa tuổi và các nguyên tắc FACT LOCK.\n- Không được bịa chi tiết để đáp ứng yêu cầu; nếu yêu cầu người dùng đòi hỏi thông tin không có trong nguồn, hãy bỏ qua hoặc diễn đạt thận trọng.\n- Kết hợp prompt riêng với kiểu trình bày, phong cách và thủ pháp đã chọn; không để các lựa chọn mặc định ghi đè yêu cầu riêng hợp lệ.` : ''}
 
 LỐI VIẾT / THỦ PHÁP DẪN DẮT ĐƯỢC CHỌN:
 ${getNarrativeStyleInstructions(config?.narrativeStyle)}
@@ -664,6 +674,8 @@ CẤU HÌNH BÀI VIẾT:
 - Độ tuổi học sinh target: ${config.targetGrade}
 - Thủ pháp dẫn dắt bổ trợ: ${config.narrativeStyle}${selectedQuotePrompt}
 - Yêu cầu bổ sung của ${fullLibrarian}: ${config.customNote || 'Không có'}
+- PROMPT RIÊNG – YÊU CẦU GIỚI THIỆU: ${config.authorIntroRequest?.trim() || 'Không có'}
+- PROMPT RIÊNG – PHONG CÁCH GIỚI THIỆU: ${config.authorStylePrompt?.trim() || 'Không có'}
 
 Hãy viết bài giới thiệu sách theo đúng HÌNH THỨC (${config.introFormat || 'tự động'}) và PHONG CÁCH (${config.introStyle || 'tự động'}) đã chọn, văn phong liền mạch xuất sắc và thực hiện đánh giá nội bộ của 5 biên tập viên.`;
 
