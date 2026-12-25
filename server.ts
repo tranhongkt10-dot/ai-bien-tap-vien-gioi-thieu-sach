@@ -576,7 +576,7 @@ app.post('/api/generate-introduction', async (req, res) => {
       config?.authorStylePrompt?.trim()
         ? `PHONG CÁCH GIỚI THIỆU RIÊNG DO NGƯỜI DÙNG SOẠN:\n${config.authorStylePrompt.trim()}`
         : '',
-    ].filter(Boolean).join('\\n\\n');
+    ].filter(Boolean).join('\n\n');
 
     const systemPrompt = `============================================================
 📚📖 MASTER PROMPT FINAL — HỆ THỐNG GIỚI THIỆU SÁCH THƯ VIỆN TIỂU HỌC
