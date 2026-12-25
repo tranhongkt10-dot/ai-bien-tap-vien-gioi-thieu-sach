@@ -214,6 +214,10 @@ export interface GenerationConfig {
   introStyle?: IntroStyleCategory;
   customTitle?: string;
   customNote?: string;
+  /** Yêu cầu giới thiệu do người dùng tự soạn thành prompt. */
+  authorIntroRequest?: string;
+  /** Chỉ dẫn phong cách giới thiệu do người dùng tự soạn thành prompt. */
+  authorStylePrompt?: string;
   selectedQuote?: {
     text: string;
     author: string;
